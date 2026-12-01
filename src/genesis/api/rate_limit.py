@@ -20,12 +20,7 @@ class SlidingWindowRateLimiter:
 
     @staticmethod
     def extract_client_ip(request: Request) -> str:
-        """Extract client IP, respecting X-Forwarded-For when behind a reverse proxy."""
-        forwarded = request.headers.get("x-forwarded-for")
-        if forwarded:
-            first = forwarded.split(",")[0].strip()
-            if first:
-                return first
+        """Use the ASGI peer address; configure trusted proxy handling in the ASGI server."""
         if request.client and request.client.host:
             return request.client.host
         return "unknown"

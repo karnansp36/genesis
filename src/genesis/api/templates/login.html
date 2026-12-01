@@ -269,7 +269,7 @@
 
     <div class="header-text">
       <h1>PROJECT GENESIS</h1>
-      <p>Autonomous Cognitive Intelligence Gateway</p>
+      <p id="formDescription">Sign in to your Genesis account</p>
     </div>
 
     <div class="error-banner" id="errorBanner">Invalid credentials. Access denied.</div>
@@ -287,8 +287,7 @@
             id="username"
             name="username"
             class="form-input"
-            value="karnan"
-            placeholder="Authorized Operator"
+            placeholder="Username"
             required
             autocomplete="username"
             autofocus
@@ -308,7 +307,7 @@
             id="password"
             name="password"
             class="form-input"
-            placeholder="••••••••••••••••"
+            placeholder="Password"
             required
             autocomplete="current-password"
           >
@@ -325,12 +324,19 @@
     </form>
 
     <div class="footer-note">
+      <span id="accountPrompt">New to Genesis?</span>
+      <button type="button" id="modeToggle" onclick="toggleAuthMode()" style="background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-weight:600;">Create an account</button>
+    </div>
+
+    <div class="footer-note">
       Cryptographically secured by PBKDF2-HMAC-SHA256 & RFC 7519 JWT.<br>
-      Authorized Access Only.
+      Account passwords are stored as salted hashes.
     </div>
   </div>
 
   <script>
+    localStorage.removeItem('genesis_token');
+
     function toggleTheme() {
       const current = document.body.getAttribute('data-theme') || 'dark';
       const next = current === 'dark' ? 'light' : 'dark';
@@ -343,6 +349,33 @@
       document.body.setAttribute('data-theme', savedTheme);
     }
 
+    let isRegistering = false;
+
+    function toggleAuthMode() {
+      isRegistering = !isRegistering;
+      document.getElementById('formDescription').innerText = isRegistering
+        ? 'Create your Genesis account'
+        : 'Sign in to your Genesis account';
+      document.getElementById('submitBtn').querySelector('span').innerText = isRegistering
+        ? 'Create Account'
+        : 'Authorize Access';
+      document.getElementById('password').autocomplete = isRegistering
+        ? 'new-password'
+        : 'current-password';
+      document.getElementById('username').minLength = isRegistering ? 3 : 1;
+      document.getElementById('password').minLength = isRegistering ? 12 : 1;
+      document.getElementById('password').placeholder = isRegistering
+        ? 'At least 12 characters'
+        : 'Password';
+      document.getElementById('accountPrompt').innerText = isRegistering
+        ? 'Already have an account?'
+        : 'New to Genesis?';
+      document.getElementById('modeToggle').innerText = isRegistering
+        ? 'Sign in'
+        : 'Create an account';
+      document.getElementById('errorBanner').style.display = 'none';
+    }
+
     async function handleLogin(e) {
       e.preventDefault();
       const usernameInput = document.getElementById('username');
@@ -353,10 +386,12 @@
 
       errorBanner.style.display = 'none';
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>Verifying Credentials...</span>';
+      submitBtn.innerHTML = isRegistering
+        ? '<span>Creating Account...</span>'
+        : '<span>Verifying Credentials...</span>';
 
       try {
-        const response = await fetch('/api/auth/login', {
+        const response = await fetch(isRegistering ? '/api/auth/register' : '/api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -367,11 +402,7 @@
 
         if (response.ok) {
           const data = await response.json();
-          // Store token in localStorage for header fallback
-          if (data.access_token) {
-            localStorage.setItem('genesis_token', data.access_token);
-            localStorage.setItem('genesis_user', data.username);
-          }
+          localStorage.setItem('genesis_user', data.username);
           submitBtn.innerHTML = '<span>Access Granted! Redirecting...</span>';
           submitBtn.style.background = '#059669';
           setTimeout(() => {
@@ -379,7 +410,9 @@
           }, 300);
         } else {
           const errData = await response.json().catch(() => ({}));
-          errorBanner.innerText = errData.detail || 'Access Denied: Invalid credentials.';
+          errorBanner.innerText = errData.detail || (isRegistering
+            ? 'Could not create your account.'
+            : 'Access Denied: Invalid credentials.');
           errorBanner.style.display = 'block';
           loginCard.classList.add('shake');
           setTimeout(() => loginCard.classList.remove('shake'), 500);
@@ -391,8 +424,10 @@
         errorBanner.style.display = 'block';
       } finally {
         submitBtn.disabled = false;
-        if (submitBtn.innerHTML.includes('Verifying')) {
-          submitBtn.innerHTML = '<span>Authorize Access</span>';
+        if (submitBtn.innerHTML.includes('Verifying') || submitBtn.innerHTML.includes('Creating')) {
+          submitBtn.innerHTML = isRegistering
+            ? '<span>Create Account</span>'
+            : '<span>Authorize Access</span>';
         }
       }
     }

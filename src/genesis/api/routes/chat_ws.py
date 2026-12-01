@@ -11,8 +11,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from genesis.api.auth import (
     COOKIE_NAME,
-    decode_access_token,
-    get_master_admin_username,
+    get_authenticated_user,
     is_auth_enabled,
     is_master_admin,
 )
@@ -45,9 +44,9 @@ def _get_orchestrator(session_id: str) -> Any:
 
 
 def _authenticate_websocket(websocket: WebSocket) -> str | None:
-    """Validate Bearer header, HTTP-only cookie, or ?token= query param on WS handshake."""
+    """Validate a Bearer header or HTTP-only cookie on the WebSocket handshake."""
     if not is_auth_enabled():
-        return get_master_admin_username()
+        return None
 
     token: str | None = None
     auth_header = websocket.headers.get("authorization") or websocket.headers.get("Authorization")
@@ -55,23 +54,14 @@ def _authenticate_websocket(websocket: WebSocket) -> str | None:
         token = auth_header[7:].strip()
     if not token and COOKIE_NAME in websocket.cookies:
         token = websocket.cookies[COOKIE_NAME]
-    if not token and "token" in websocket.query_params:
-        token = websocket.query_params["token"]
-
     if not token:
         return None
-    try:
-        payload = decode_access_token(token)
-        sub = payload.get("sub")
-        return str(sub) if sub else None
-    except Exception:
-        return None
+    return get_authenticated_user(token)
 
 
 def _check_ws_rate_limit(websocket: WebSocket) -> str | None:
     """Return error detail if rate limited, else None."""
-    forwarded = websocket.headers.get("x-forwarded-for")
-    ip = forwarded.split(",")[0].strip() if forwarded else (websocket.client.host if websocket.client else "unknown")
+    ip = websocket.client.host if websocket.client else "unknown"
 
     class _FakeReq:
         headers = websocket.headers
@@ -88,7 +78,7 @@ def _check_ws_rate_limit(websocket: WebSocket) -> str | None:
 async def websocket_chat_endpoint(websocket: WebSocket) -> None:
     """Bi-directional asynchronous WebSocket chat with live status, token streaming, clarification, and permission gates."""
     user = _authenticate_websocket(websocket)
-    if not user:
+    if user is None and is_auth_enabled():
         await websocket.close(code=1008, reason="Authentication required")
         return
 

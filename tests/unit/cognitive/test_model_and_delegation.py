@@ -258,10 +258,14 @@ def test_full_cognitive_independence_when_llm_off(monkeypatch) -> None:
         assert "Research & Intelligence Group" in plan_big.suggested_text
 
 
-def test_self_code_awareness_restricted_to_master_admin(monkeypatch) -> None:
-    from genesis.api.auth import is_master_admin
+def test_self_code_awareness_restricted_to_master_admin(monkeypatch, tmp_path) -> None:
+    from genesis.api.auth import initialize_auth_database, is_master_admin, provision_master_admin
 
-    monkeypatch.setenv("GENESIS_AUTH_USERNAME", "karnan")
+    monkeypatch.setenv("GENESIS_MASTER_ADMIN", "karnan")
+    monkeypatch.setenv("GENESIS_MASTER_ADMIN_PASSWORD", "SecureAdminPassword123!")
+    monkeypatch.setenv("GENESIS_AUTH_DATABASE_PATH", str(tmp_path / "auth.db"))
+    initialize_auth_database()
+    provision_master_admin()
     assert is_master_admin("karnan") is True
     assert is_master_admin("guest_user") is False
     assert is_master_admin(None) is False

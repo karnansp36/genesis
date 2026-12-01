@@ -18,24 +18,41 @@ def test_verify_password_rejects_plaintext():
     assert auth.verify_password("MasterKalkiPro321", "MasterKalkiPro321") is False
 
 
-def test_validate_auth_config_fails_fast_in_production(monkeypatch):
-    """Production startup must fail fast if default or missing secrets are configured."""
+def test_validate_auth_config_requires_strong_jwt_secret(monkeypatch):
+    """Production startup requires a strong JWT signing secret, not a database URL."""
     monkeypatch.setattr(auth, "_is_test_mode", lambda: False)
     monkeypatch.setenv("GENESIS_AUTH_ENABLED", "true")
-    monkeypatch.setenv("GENESIS_AUTH_USERNAME", "operator")
-    monkeypatch.setenv("GENESIS_AUTH_PASSWORD", "MasterKalkiPro321")
+    monkeypatch.delenv("GENESIS_MASTER_ADMIN", raising=False)
+    monkeypatch.delenv("GENESIS_MASTER_ADMIN_PASSWORD", raising=False)
     monkeypatch.setenv("GENESIS_JWT_SECRET", "short")
 
     with pytest.raises(RuntimeError, match="Insecure authentication configuration"):
         auth.validate_auth_config()
 
-    monkeypatch.setenv("GENESIS_AUTH_PASSWORD", "StrongUniquePass!2026")
     monkeypatch.setenv("GENESIS_JWT_SECRET", "a" * 32)
+    auth.validate_auth_config()
+    monkeypatch.setenv("GENESIS_MASTER_ADMIN", "operator")
+    with pytest.raises(RuntimeError, match="configured together"):
+        auth.validate_auth_config()
+    monkeypatch.setenv("GENESIS_MASTER_ADMIN_PASSWORD", "StrongAdminPassword123!")
     auth.validate_auth_config()
 
 
-def test_login_rate_limiter_enforces_429(monkeypatch):
+def test_validate_auth_config_rejects_disabled_auth_outside_development(monkeypatch):
+    monkeypatch.setattr(auth, "_is_test_mode", lambda: False)
+    monkeypatch.setenv("GENESIS_AUTH_ENABLED", "false")
+    monkeypatch.delenv("GENESIS_ENV", raising=False)
+
+    with pytest.raises(RuntimeError, match="GENESIS_ENV=development"):
+        auth.validate_auth_config()
+
+    monkeypatch.setenv("GENESIS_ENV", "development")
+    auth.validate_auth_config()
+
+
+def test_login_rate_limiter_enforces_429(monkeypatch, tmp_path):
     """Excessive login attempts from one IP must return 429 with Retry-After."""
+    monkeypatch.setenv("GENESIS_AUTH_DATABASE_PATH", str(tmp_path / "auth.db"))
     login_rate_limiter.reset()
     monkeypatch.setattr(login_rate_limiter, "max_requests", 2)
     client = TestClient(app)

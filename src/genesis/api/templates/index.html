@@ -1644,13 +1644,13 @@
       <!-- Footer / User Profile (Clicking name does NOT toggle theme; only icon toggles) -->
       <div class="sidebar-footer">
         <div class="user-profile">
-          <div class="user-avatar" id="operatorAvatar">K</div>
+          <div class="user-avatar" id="operatorAvatar">A</div>
           <div class="user-info">
             <div class="user-name-row">
-              <span id="operatorName">karnan</span>
+              <span id="operatorName">Account</span>
               <span class="pro-badge">AUTH</span>
             </div>
-            <div class="user-sub">Operator • Master</div>
+            <div class="user-sub">Genesis Account</div>
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:2px;">
@@ -1883,25 +1883,9 @@
        FRONTEND LOGIC
        ========================================================================= -->
   <script>
-    // Global fetch interceptor to pass Bearer token and handle 401 session expiration
+    // Redirect to login when the HTTP-only session cookie expires.
     const originalFetch = window.fetch;
     window.fetch = async function(...args) {
-      const token = localStorage.getItem('genesis_token');
-      if (token && args[0] && typeof args[0] === 'string' && args[0].startsWith('/api/')) {
-        if (!args[1]) args[1] = {};
-        if (!args[1].headers) args[1].headers = {};
-        if (args[1].headers instanceof Headers) {
-          if (!args[1].headers.has('Authorization')) {
-            args[1].headers.set('Authorization', 'Bearer ' + token);
-          }
-        } else if (Array.isArray(args[1].headers)) {
-          args[1].headers.push(['Authorization', 'Bearer ' + token]);
-        } else {
-          if (!args[1].headers['Authorization']) {
-            args[1].headers['Authorization'] = 'Bearer ' + token;
-          }
-        }
-      }
       const response = await originalFetch.apply(this, args);
       if (response.status === 401 && !window.location.pathname.startsWith('/login')) {
         window.location.href = '/login';
@@ -1911,8 +1895,13 @@
 
     async function handleLogout() {
       try {
-        await fetch('/api/auth/logout', { method: 'POST' });
-      } catch (err) {}
+        const response = await fetch('/api/auth/logout', { method: 'POST' });
+        if (!response.ok) throw new Error('The server could not end this session.');
+      } catch (err) {
+        console.error('Logout failed:', err);
+        window.alert('Logout failed. Please try again.');
+        return;
+      }
       localStorage.removeItem('genesis_token');
       localStorage.removeItem('genesis_user');
       window.location.href = '/login';
@@ -1929,6 +1918,7 @@
 
     // Initialize application on load
     window.addEventListener('DOMContentLoaded', async () => {
+      localStorage.removeItem('genesis_token');
       // Check operator profile
       const storedUser = localStorage.getItem('genesis_user');
       if (storedUser) {

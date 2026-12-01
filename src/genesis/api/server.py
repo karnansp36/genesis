@@ -58,16 +58,26 @@ from pydantic import BaseModel, Field
 from genesis.api.routes import artifacts_router, chat_ws_router, live_router
 
 from genesis.api.auth import (
-    COOKIE_NAME,
     ACCESS_TOKEN_EXPIRE_DAYS,
+    COOKIE_NAME,
+    DuplicateUsernameError,
     LoginRequest,
+    RegisterRequest,
+    ReservedUsernameError,
     authenticate_user,
     create_access_token,
+    create_user,
+    get_access_token_from_request,
+    provision_master_admin,
     get_current_user_optional,
-    get_master_admin_username,
+    get_authenticated_user,
+    initialize_auth_database,
     is_auth_enabled,
     is_master_admin,
+    normalize_username,
+    register_access_token,
     require_authenticated_user,
+    revoke_access_token,
     validate_auth_config,
 )
 from genesis.api.rate_limit import SlidingWindowRateLimiter
@@ -131,6 +141,9 @@ chat_rate_limiter = SlidingWindowRateLimiter(
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Validate security configuration, start background learning loop, and clean up on shutdown."""
     validate_auth_config()
+    if is_auth_enabled():
+        initialize_auth_database()
+        provision_master_admin()
     try:
         from genesis.core.doc_sync import sync_system_documentation
 
@@ -165,6 +178,7 @@ async def enforce_auth_middleware(request: Request, call_next: Any) -> Any:
         public_paths = (
             "/login",
             "/api/auth/login",
+            "/api/auth/register",
             "/api/auth/logout",
             "/api/health",
             "/docs",
@@ -1274,8 +1288,6 @@ async def chat_endpoint(req: ChatRequest, request: Request) -> dict[str, Any]:
                     history_dicts.append({"role": getattr(item, "role", "user"), "content": getattr(item, "content", "")})
 
         current_user = await get_current_user_optional(request)
-        if current_user is None and not is_auth_enabled():
-            current_user = get_master_admin_username()
         turn_res = await orch.process_turn(
             req.message,
             turn_metadata={
@@ -2616,19 +2628,43 @@ def healthcheck() -> dict[str, Any]:
 
 
 @app.post("/api/auth/login")
-async def auth_login(req: LoginRequest, request: Request, response: Response) -> dict[str, Any]:
-    """Authenticate operator credentials and return signed JWT with HTTP-only cookie."""
+def auth_login(req: LoginRequest, request: Request, response: Response) -> dict[str, Any]:
+    """Authenticate account credentials and return a signed JWT with an HTTP-only cookie."""
     login_rate_limiter.check(request, scope="login")
     if not authenticate_user(req.username, req.password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Access Denied: Invalid operator username or password.",
+            detail="Access Denied: Invalid username or password.",
         )
-    token = create_access_token({"sub": req.username.strip()})
+    return _create_auth_session(normalize_username(req.username), response)
+
+
+@app.post("/api/auth/register", status_code=status.HTTP_201_CREATED)
+def auth_register(
+    req: RegisterRequest, request: Request, response: Response
+) -> dict[str, Any]:
+    """Create an account in SQLite and start an authenticated session."""
+    login_rate_limiter.check(request, scope="register")
+    try:
+        username = create_user(req.username, req.password)
+    except (DuplicateUsernameError, ReservedUsernameError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This username is unavailable.",
+        ) from exc
+    return _create_auth_session(username, response)
+
+
+def _create_auth_session(username: str, response: Response) -> dict[str, Any]:
+    """Issue a JWT and HTTP-only cookie after successful account authentication."""
+    token = create_access_token({"sub": username})
+    register_access_token(token)
     response.set_cookie(
         key=COOKIE_NAME,
         value=token,
         httponly=True,
+        secure=os.environ.get("GENESIS_AUTH_COOKIE_SECURE", "true").lower()
+        not in ("false", "0", "off", "no"),
         samesite="lax",
         max_age=ACCESS_TOKEN_EXPIRE_DAYS * 86400,
         path="/",
@@ -2636,14 +2672,16 @@ async def auth_login(req: LoginRequest, request: Request, response: Response) ->
     return {
         "access_token": token,
         "token_type": "bearer",
-        "username": req.username.strip(),
+        "username": username,
         "expires_in_days": ACCESS_TOKEN_EXPIRE_DAYS,
     }
 
 
 @app.post("/api/auth/logout")
-async def auth_logout(response: Response) -> dict[str, Any]:
+async def auth_logout(request: Request, response: Response) -> dict[str, Any]:
     """Clear session cookie and log operator out."""
+    revoke_access_token(get_access_token_from_request(request))
+    revoke_access_token(request.cookies.get(COOKIE_NAME))
     response.delete_cookie(key=COOKIE_NAME, path="/")
     return {"status": "logged_out"}
 

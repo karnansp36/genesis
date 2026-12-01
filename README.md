@@ -29,6 +29,23 @@ python -m genesis ui                    # optional web dashboard at http://127.0
 
 `python -m genesis` starts the continuous learning loop (stop with `Ctrl+C`) and persists learned concepts under `data/knowledge_base.json`.
 
+## Dashboard accounts
+
+The dashboard creates accounts through its sign-up page (usernames are 3-64 characters and passwords must be at least 12 characters) and stores usernames and salted PBKDF2 password hashes in SQLite. The database is created automatically at `data/genesis_auth.db`. Configure a JWT signing secret before starting the API:
+
+```bash
+export GENESIS_JWT_SECRET="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+python -m genesis ui
+```
+
+Authentication uses `Secure`, HTTP-only cookies by default, and logout revokes the associated SQLite-backed token session. For local development over plain HTTP only, set `GENESIS_AUTH_COOKIE_SECURE=false`. Keep the default in production. Optionally set `GENESIS_AUTH_DATABASE_PATH` to store the database at a different path. The application creates its account and session tables automatically. Remove the old `GENESIS_AUTH_USERNAME` and `GENESIS_AUTH_PASSWORD` settings; regular accounts are created on the login page instead.
+
+Authentication is enabled by default and cannot be disabled in production. To disable it for local development only, set both `GENESIS_ENV=development` and `GENESIS_AUTH_ENABLED=false`.
+
+To provision a Master Admin account, configure both `GENESIS_MASTER_ADMIN` and `GENESIS_MASTER_ADMIN_PASSWORD` before starting. The application creates that account with an explicit admin role, and public signup cannot claim its username. Use a unique password of at least 12 characters. Remove both bootstrap variables after the account has been created; its role remains in SQLite. If that username already belongs to a regular account, startup fails closed; choose a different admin username or remove/rename the conflicting account first. Disabling authentication never grants Master Admin privileges.
+
+Rate limiting uses the client address supplied by the ASGI server and ignores raw `X-Forwarded-For` values. If running behind a reverse proxy, configure Uvicorn's `FORWARDED_ALLOW_IPS` with only the trusted proxy addresses and configure the proxy to overwrite forwarded client headers.
+
 ## Project Layout
 
 | Path | Role |
