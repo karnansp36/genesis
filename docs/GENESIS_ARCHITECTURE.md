@@ -1,15 +1,23 @@
 # AURA Architecture Specification
 
 **Document Identifier**: `GENESIS_ARCHITECTURE.md`  
-**Phase**: 0b (Architecture and Experiment Design)  
-**Status**: Formal Specification  
+**Phase**: Architecture and Experiment Design
+**Status**: Proposed target architecture; implementation and safety gates are incomplete
 **Version**: 1.0  
+
+> This document describes a research design, not the architecture of a verified,
+> production-ready system. In particular, autonomous code promotion, statistical
+> gates, rollback, and the full layered learning workflow must not be assumed to
+> exist merely because they appear below. Check the current
+> [Project Status and Roadmap](PROJECT_STATUS_AND_ROADMAP.md) and source/tests.
 
 ---
 
-## 1. System Decomposition
+## 1. Proposed System Decomposition
 
-AURA is architected into three distinct layers, supplemented by an isolated Evolution & Self-Updating Subsystem.
+The target design separates three layers and an isolated Evolution & Self-Updating
+subsystem. This diagram is conceptual; it is not evidence that these layers are
+implemented as one integrated system.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -119,9 +127,11 @@ class DomainAdapter(Protocol):
 
 ---
 
-## 5. The Self-Updating Code Subsystem (Evolution Lab)
+## 5. Proposed Self-Updating Code Subsystem (Evolution Lab)
 
-A critical requirement of AURA is that **the system must autonomously update its own code upon verified empirical experiment success**.
+One long-term research question is whether candidate code can be safely
+generated, evaluated, and promoted. Autonomous production code updates are not
+established by this proposal.
 
 ### 5.1 Three Tiers of Self-Modification
 1. **Tier 1: Procedural DSL Primitive Synthesis (Library Expansion)**

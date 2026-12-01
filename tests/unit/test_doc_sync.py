@@ -3,26 +3,22 @@
 from __future__ import annotations
 
 from genesis.core.doc_sync import (
+    COMPONENTS,
     STATUS_DOC_PATH,
-    SYSTEM_VERSION,
     get_system_metadata,
     sync_system_documentation,
 )
 
 
 def test_get_system_metadata() -> None:
-    """Verify that system metadata correctly inspects components and metrics."""
+    """Verify that metadata reports source presence without implying runtime health."""
     meta = get_system_metadata()
-    assert meta["version"] == SYSTEM_VERSION
     assert "timestamp" in meta
-    assert meta["swarm_concurrency"] == 15
-    assert len(meta["swarm_roles"]) == 15
-    assert isinstance(meta["modules"], list)
-    assert len(meta["modules"]) >= 10
-
-    # Ensure all listed modules are active
-    active_count = sum(1 for m in meta["modules"] if m["status"] == "Active")
-    assert active_count == len(meta["modules"])
+    assert len(meta["components"]) == len(COMPONENTS)
+    assert all(
+        component["status"] in {"Source directory present", "Source directory missing"}
+        for component in meta["components"]
+    )
 
 
 def test_sync_system_documentation() -> None:
@@ -32,8 +28,7 @@ def test_sync_system_documentation() -> None:
     assert path.exists()
 
     content = path.read_text(encoding="utf-8")
-    assert f"v{SYSTEM_VERSION}" in content
-    assert "Paperclip-Inspired 15-Agent Parallel Swarm Pool" in content
-    assert "Worker-01" in content
-    assert "Worker-15" in content
-    assert "Dual Memory & Storage Subsystem" in content
+    assert "# Repository Snapshot" in content
+    assert "source-directory inventory only" in content
+    assert "not a production" in content
+    assert "PROJECT_STATUS_AND_ROADMAP.md" in content

@@ -1,15 +1,23 @@
 # AURA Learning Protocol
 
 **Document Identifier**: `GENESIS_LEARNING_PROTOCOL.md`  
-**Phase**: 0b (Architecture and Experiment Design)  
-**Status**: Formal Specification  
+**Phase**: Architecture and Experiment Design
+**Status**: Proposed protocol; not a report of completed functionality
 **Version**: 1.0  
+
+> The steps below describe a research target. The repository contains experimental
+> learning, memory, and orchestration components, but this complete protocol,
+> including autonomous code synthesis, multi-seed promotion, and rollback, has
+> not been demonstrated end to end. See the
+> [Project Status and Roadmap](PROJECT_STATUS_AND_ROADMAP.md).
 
 ---
 
 ## 1. Learning Protocol Overview
 
-AURA organizes learning into structured, reproducible protocols divided into two tiers, accompanied by an explicit **Self-Updating Code Protocol**.
+This proposal organizes a target learning workflow into two tiers, including a
+proposed **Self-Updating Code Protocol**. It is not a description of a proven
+end-to-end system.
 
 ```
                            MINIMAL LEARNING LOOP (TIER 1)

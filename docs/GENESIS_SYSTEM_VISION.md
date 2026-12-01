@@ -1,9 +1,15 @@
 # AURA System Vision: Purpose, Hypotheses, and Operational Definitions
 
 **Document Identifier**: `GENESIS_SYSTEM_VISION.md`  
-**Phase**: 0a (Research and Vision)  
-**Status**: Formal Specification  
+**Phase**: Research and Vision
+**Status**: Research proposal; not an implementation or validation report
 **Version**: 1.0  
+
+> Genesis Core is an early research/prototype project. AURA is a name used in
+> older research notes. The hypotheses and operational definitions below are
+> questions and proposed evaluation criteria, not established capabilities or
+> completed phases. See [Project Status and Roadmap](PROJECT_STATUS_AND_ROADMAP.md)
+> for the current implementation summary.
 
 ---
 
@@ -12,10 +18,10 @@
 AURA (Autonomous Universal Learning Intelligence) is a foundational research system designed to investigate whether an epistemic agent, built around reusable, inspectable learning mechanisms rather than monolithic static pretraining, can autonomously discover concepts, formulate and verify hypotheses, and generalize across tasks with minimal supervision.
 
 AURA rejects four prevailing paradigms of contemporary AI engineering:
-1. **The Wrapper Fallacy**: AURA is neither an LLM wrapper, an agent orchestrator, nor a RAG pipeline. Optional external mentors may offer feedback, but every core capability must execute deterministically on CPU with zero external API dependencies.
-2. **The Black-Box Overwrite**: Contemporary neural networks continuously overwrite latent weights, resulting in catastrophic forgetting and silent epistemic corruption. AURA enforces explicit memory stores where observations, hypotheses, evidence, and verified knowledge are strictly decoupled and immutable through revision histories.
+1. **The Wrapper Fallacy**: The research vision is not to stop at an LLM wrapper, agent orchestrator, or RAG pipeline. The actual dependency and determinism properties must be measured for each implemented workflow.
+2. **The Black-Box Overwrite**: The research question is whether explicit memory and revision histories can make learning behavior more inspectable and reduce interference. The current project does not guarantee that all observations, hypotheses, evidence, and verified knowledge are decoupled or immutable.
 3. **Fluency as Ground Truth**: Coherent linguistic generation is not evidence of causal comprehension or valid reasoning. AURA measures epistemic validity exclusively through empirical predictive accuracy on unseen compositions, tracked alongside formal uncertainty calibration.
-4. **Source Conflation**: Information ingested from repeated citations of a shared origin is not independent verification. AURA enforces explicit source deduplication and provenance auditing.
+4. **Source Conflation**: Information ingested from repeated citations of a shared origin is not independent verification. The research goal is explicit source deduplication and provenance auditing; coverage and correctness remain to be demonstrated.
 
 ---
 
@@ -39,7 +45,8 @@ AURA rejects four prevailing paradigms of contemporary AI engineering:
 
 ## 3. Formal Operational Definitions
 
-To guarantee objectivity and eliminate subjective evaluation, all core cognitive constructs are defined through concrete, measurable specifications:
+To make evaluation more objective, this proposal defines measurable criteria for
+the cognitive constructs under study:
 
 ### 3.1 Concept
 A **Concept** $C = (N, \mathcal{S}, f_\theta)$ is a structured, named entity where:
@@ -101,7 +108,7 @@ An **Autonomous Code Update** is an operation whereby candidate executable code 
 1. **Matching Massive Large Language Models**: AURA will not attempt to generate open-ended poetry, essay-length dialogue, or conversational chitchat.
 2. **End-to-End Deep Black Boxes**: AURA does not seek to train multi-billion parameter neural networks end-to-end.
 3. **GPU Cluster Dependencies**: Core operations must operate with deterministic predictability on modern multi-core consumer CPUs.
-4. **Premature Commercialization**: AURA is a rigorous empirical research apparatus; productization or user-facing chat apps are out of scope.
+4. **Premature Commercialization**: The current project is a research prototype. Productization or claims of user-ready conversational intelligence are out of scope until the evidence and engineering gaps are addressed.
 
 ### Pre-Registered Kill & Reassessment Criteria
 1. **Experiment 001 Failure**: If, following Experiment 001 and one targeted architectural revision cycle, the active hypothesis learner fails to beat simple baselines (majority-class, decision trees, small MLPs) by a statistically significant margin on held-out compositions, all further architectural development stops immediately to reassess foundational hypotheses.

@@ -1,9 +1,14 @@
 # AURA Research Foundation: Comprehensive Survey of 13 Core Areas
 
 **Document Identifier**: `GENESIS_RESEARCH_FOUNDATION.md`  
-**Phase**: 0a (Research and Vision)  
-**Status**: Formal Specification  
+**Phase**: Research and Vision
+**Status**: Literature review and proposed research directions
 **Version**: 1.0  
+
+> This survey summarizes research ideas and a proposed synthesis. Statements
+> under “AURA's Approach” describe hypotheses/design directions, not verified
+> properties of the current code. Genesis Core is an early research prototype;
+> see [Project Status and Roadmap](PROJECT_STATUS_AND_ROADMAP.md).
 
 This document reviews the thirteen research areas foundational to AURA. For each area, three to five primary sources are verified with authentic DOIs or canonical URLs. Competing approaches, structural limitations, and AURA's synthesized methodology are detailed.
 
@@ -24,7 +29,10 @@ This document reviews the thirteen research areas foundational to AURA. For each
 - **Modern End-to-End LLM Agents**: Outsource cognitive control to prompt loops (e.g., ReAct, AutoGPT). These lack structured working memory bounds, exhibit high stochastic drift, and possess no native episodic revision mechanisms.
 
 ### AURA's Approach
-AURA integrates a deterministic, event-driven cognitive controller modeled after production architectures, while replacing rigid manual rule sets with active program-induction hypothesis engines. State transitions, memory reads/writes, and decision traces are recorded as immutable event schemas.
+The proposed direction is to study deterministic, event-driven controllers and
+program-induction hypotheses. The current repository contains controller and
+learning prototypes, but this design does not establish that the full workflow,
+event immutability, or production-level reliability is implemented.
 
 ---
 
@@ -43,7 +51,10 @@ AURA integrates a deterministic, event-driven cognitive controller modeled after
 - **Monolithic Connectionist Memory**: Stores all facts within dense neural weights; modifying weights to learn a new episode frequently causes catastrophic interference with previously learned concepts.
 
 ### AURA's Approach
-AURA implements a five-tier decoupled memory system (Working, Episodic, Semantic, Procedural, and Meta-Memory) backed by transactional SQLite and FTS5. Epistemic status (`observation`, `hypothesis`, `evidence`, `verified`, `rejected`) is tracked explicitly, with strict revision chaining preventing silent overwriting.
+The research proposal calls for five decoupled memory roles (Working, Episodic,
+Semantic, Procedural, and Meta-Memory) with explicit epistemic status and
+revision history. The repository has several memory implementations, but
+coverage, storage backend, and guarantees vary by component and need verification.
 
 ---
 
@@ -81,7 +92,9 @@ By decoupling discrete semantic concept structures from episodic instances, AURA
 - **Heuristic Uncertainty Sampling (Entropy / Least Confidence)**: Probes points near the current decision boundary, which is highly susceptible to label noise and outlier exploitation.
 
 ### AURA's Approach
-AURA uses Query-by-Committee and Maximum Hypothesis Disagreement: when multiple competing candidate programs/rules explain current observations, the active learning subsystem synthesizes an input specifically crafted to maximize the disagreement between these candidate hypotheses, cutting the search space with minimal observation budgets.
+The proposed active-learning approach is Query-by-Committee and maximum
+hypothesis disagreement. Whether the current learning code selects useful
+queries and reduces sample requirements must be tested against a passive baseline.
 
 ---
 
@@ -118,7 +131,10 @@ Concepts are represented as typed compositional programs in a small DSL. Concept
 - **Joint-Embedding Architectures (JEPA, SimCLR)**: Learn invariant representations in latent space by contrasting augmentations. They excel at perceptual discrimination but produce continuous latent embeddings that lack symbolic interpretability, discrete compositional logic, and explicit falsification criteria.
 
 ### AURA's Approach
-AURA applies self-supervised principles not over continuous high-dimensional latent vectors, but over structured transformation sequences: observations generate predictive tasks on masked sequences, discovering invariances and transition symmetries that form candidate primitive operators.
+One proposed research direction applies self-supervised principles to structured
+transformation sequences, using predictive tasks to search for candidate
+invariances and primitive operators. This is a hypothesis, not a validated
+project-wide learning capability.
 
 ---
 
@@ -136,7 +152,10 @@ AURA applies self-supervised principles not over continuous high-dimensional lat
 - **Continuous Predictive Coding Schemes**: Compute pixel- or activation-level residuals across hierarchical cortical layers. Highly computationally demanding and mathematically prone to degenerate zero-error solutions in complex environments.
 
 ### AURA's Approach
-AURA operationalizes predictive coding at the conceptual level: hypotheses generate concrete output predictions on candidate inputs. Only the prediction error (surprise/residual) propagates to trigger hypothesis revision, splitting, or confidence downgrading.
+The proposal operationalizes predictive coding at the conceptual level: candidate
+hypotheses make predictions that can be compared with observations. The extent
+to which current code reliably revises hypotheses or confidence after errors
+requires focused testing.
 
 ---
 
@@ -154,7 +173,9 @@ AURA operationalizes predictive coding at the conceptual level: hypotheses gener
 - **Recurrent Latent Dynamics Models (Dreamer, PlaNet)**: Train deep RNNs/transformers to simulate future states. They suffer from compound error accumulation over long rollout horizons and offer no explainable symbolic state audit trail.
 
 ### AURA's Approach
-AURA constructs an explicit, executable symbolic world model composed of discovered transformation rules. Offline "mental simulation" (the DreamCycle) evaluates candidate hypotheses across simulated sequences to detect potential edge-case failures prior to costly empirical testing.
+The proposed direction is an executable symbolic world model composed of
+candidate transformation rules. Offline simulation could help evaluate
+hypotheses, but its coverage and predictive value must be measured.
 
 ---
 
@@ -173,7 +194,9 @@ AURA constructs an explicit, executable symbolic world model composed of discove
 - **Uncalibrated Prompt Confidence**: Requesting confidence scores from conversational LLMs yields poorly calibrated, arbitrary numbers that fail standard Expected Calibration Error (ECE) tests.
 
 ### AURA's Approach
-AURA introduces an explicit Meta-Memory store that tracks empirical survival history, contradiction frequencies, and observation coverage for every concept and hypothesis. Stated confidence is calibrated directly via Bayesian updates and penalized using rigorous ECE metrics.
+The design proposes Meta-Memory for tracking empirical survival, contradictions,
+and observation coverage. Calibrated confidence and Expected Calibration Error
+(ECE) are goals that require implementation-specific measurement.
 
 ---
 
@@ -191,7 +214,10 @@ AURA introduces an explicit Meta-Memory store that tracks empirical survival his
 - **Standard Sequence-to-Sequence / Transformers**: Excel at in-distribution interpolation but degrade catastrophically on systematic compositions (e.g., failing to compose known primitives `jump` and `twice` when never seen together during training, as proven on SCAN and CFQ).
 
 ### AURA's Approach
-AURA treats systematicity as a first-class objective. Knowledge representations are discrete algebraic compositions ($f \circ g$). Once primitives $f$ and $g$ are discovered, their valid composition is immediately evaluable without requiring paired composite training examples.
+The research vision treats systematicity as an objective and studies discrete
+compositions ($f \circ g$). Successful composition and transfer to held-out
+tasks must be demonstrated by experiments, not inferred from the representation
+alone.
 
 ---
 
@@ -210,7 +236,10 @@ AURA treats systematicity as a first-class objective. Knowledge representations 
 - **Large Generative Code Models (e.g. Codex/Claude)**: Generate candidate code via probabilistic token autoregression. They suffer from syntactic hallucinations and lack formal verification loops against execution invariants.
 
 ### AURA's Approach
-AURA adopts the wake-sleep program learning architecture established by DreamCoder: waking phases solve tasks and induce symbolic programs; sleep phases (DreamCycle) compress recurring subtrees into reusable library primitives, continually expanding the DSL's expressive power and pruning search depth.
+The proposed approach takes inspiration from wake-sleep program learning:
+solving tasks could induce programs, while later consolidation could identify
+reusable primitives. This full cycle is not claimed to be implemented or
+validated here.
 
 ---
 
@@ -229,7 +258,9 @@ AURA adopts the wake-sleep program learning architecture established by DreamCod
 - **Fixed-Topology Evolutionary Optimization**: Optimizes numerical parameters while leaving structural representations static and incapable of structural adaptation.
 
 ### AURA's Approach
-AURA maintains an isolated **Evolution Lab** (`src/genesis/lab`) where candidate learning heuristics and search strategies are evolved. Candidates are strictly sandboxed from production cognition until passing pre-registered regression and generalization promotion gates.
+The repository includes `src/genesis/lab/`. Isolated candidate evaluation and
+safe promotion are research goals; do not assume that candidates are strictly
+sandboxed or that promotion gates have been validated end to end.
 
 ---
 
@@ -248,4 +279,7 @@ AURA maintains an isolated **Evolution Lab** (`src/genesis/lab`) where candidate
 - **Pure Knowledge Graphs (Unstratified Triples)**: Store subject-predicate-object triples without tracking epistemic certainty, contradictory claims, or derivation provenance.
 
 ### AURA's Approach
-AURA integrates conceptual spaces and typed semantic graphs: relations between concepts are tracked as typed edges (`is_a`, `composed_of`, `inverts`, `generalizes`). Every entry stores provenance references and confidence scores, enabling the system to detect and isolate contradictory beliefs.
+The proposed representation uses typed semantic relations, provenance, and
+confidence where supported by the relevant implementation. Coverage,
+contradiction handling, and confidence calibration must be checked per store and
+workflow; this proposal does not claim complete integration.

@@ -1,5 +1,10 @@
 # Security Policy
 
+Genesis Core is an early research/prototype project and has not been certified
+for production use. Security features in the repository do not replace a
+deployment-specific threat review, configuration review, or operational
+security assessment.
+
 ## Supported Versions
 
 Security updates are applied to the `main` branch of this repository.

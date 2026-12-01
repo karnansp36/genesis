@@ -1,17 +1,32 @@
-# AURA Changelog
+# Genesis Core Changelog
 
-All notable changes to the AURA project are documented in this file.
+All notable changes to the Genesis Core project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+> **Historical record:** Entries below capture claims and results recorded at the
+> time. Older benchmark scores and capability descriptions have not all been
+> reproduced against the current checkout and are not guarantees of current
+> behavior or production readiness. Genesis Core remains an early-stage research
+> and prototype project. Historical `2.x` labels are not the current package
+> version (`0.1.0` in `pyproject.toml`). See
+> [Project Status and Roadmap](PROJECT_STATUS_AND_ROADMAP.md).
+
 ---
+
+## [Unreleased]
+
+### Changed
+- Clarified that Genesis Core is an early research/prototype project, not a polished production-ready AI system.
+- Added a current status and roadmap distinguishing implemented building blocks from unproven research goals.
+- Reframed architecture documents as proposals and historical benchmark claims as results to reproduce, not guarantees.
+- Changed the generated live-status document to report source-directory presence only, not inferred capability or health.
 
 ## [2.7.0] - 2026-11-10
 
 ### Added
-- **Complete Conversational Intelligence Research & Architecture (`docs/CONVERSATIONAL_INTELLIGENCE_RESEARCH_AND_ARCHITECTURE.md`)**:
-  - Comprehensive architectural study of 7 reference systems: Uber Plato, Meta ParlAI (EmpatheticDialogues & BlendedSkillTalk), ConvLab-3, spaCy, Sentence-Transformers, LangGraph, and DeepEval.
-  - Formulated full neuro-symbolic conversational intelligence stack with $0 API cost and zero hallucination guarantee.
+- **Conversational Intelligence Research and Architecture (`docs/CONVERSATIONAL_INTELLIGENCE_RESEARCH_AND_ARCHITECTURE.md`)**:
+  - Added a literature review and proposed architecture informed by seven reference systems. The proposal and its evaluation targets are not proof of achieved conversational intelligence.
 - **Affective & Social Appraisal Engine (`src/genesis/communication/dialogue/affect.py`)**:
   - 32-class emotional appraisal taxonomy from EmpatheticDialogues.
   - Quantitative PAD (Pleasure-Arousal-Dominance) dimension tracking.
@@ -206,9 +221,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Living Architecture Self-Documentation System (`aura.core.doc_sync`)**:
-  - Automatically inspects the active codebase, memory stores, and swarm state to generate `docs/LIVE_SYSTEM_STATUS.md`.
+  - Added a generated repository snapshot at `docs/LIVE_SYSTEM_STATUS.md`.
   - Added `python -m genesis doc-sync` CLI command.
-  - Linked documentation synchronizer to server startup and autonomous cycles to guarantee documentation never diverges from running code.
+  - Linked documentation synchronization to server startup and selected cycles. The generated snapshot reports source-directory presence only; it does not verify runtime health or capabilities.
 - **Master Engineering Manual (`docs/SYSTEM_DOCUMENTATION.md`)**:
   - Full system architecture manual covering the 7-stage cognitive loop, 15-agent swarm, dual memory, episodic ledger, and UI operations.
 

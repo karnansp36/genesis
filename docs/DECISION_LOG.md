@@ -1,6 +1,10 @@
 # AURA Architectural Decision Log
 
-All significant architectural, algorithmic, and methodological decisions are documented here with context, options considered, decisions made, and rationale.
+This log records architectural intent, options considered, and rationale. An
+**Accepted** decision means the design choice was accepted for exploration; it
+does not mean its implementation is complete, integrated, or production-ready.
+See [Project Status and Roadmap](PROJECT_STATUS_AND_ROADMAP.md) for the current
+implementation maturity.
 
 ---
 

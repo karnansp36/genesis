@@ -1,10 +1,10 @@
 # Genesis Core
 
-**Genesis Core** is an open-source Python 3.11+ research platform exploring autonomous universal learning, symbolic reasoning, active inference, episodic/semantic memory, and cognitive architectures.
+**Genesis Core** is an early-stage, open-source Python research and prototype project exploring cognitive architectures, symbolic learning, memory, and conversational systems. The project is investigating whether these components can support more capable learning and reasoning; it has not achieved general intelligence and is not a polished or production-ready AI product.
 
-The core implementation lives in `src/genesis/`, tests are in `tests/`, and runnable experiments and benchmarks live in `experiments/`.
+The codebase contains experimental components and prototypes. A module or passing test demonstrates only that specific code path under the tested conditions; it does not demonstrate autonomous general learning, reliable open-domain research, zero hallucinations, or production readiness. See the [project status and roadmap](docs/PROJECT_STATUS_AND_ROADMAP.md) for what exists, what remains unproven, and next steps.
 
-> Treat architectural ambitions and benchmark numbers in older reports as claims to verify against the current code and tests. Start with the [development guide](docs/DEVELOPMENT_GUIDE.md) for a step-by-step path through setup, tests, code navigation, and experiment tracking.
+The core implementation lives in `src/genesis/`, tests are in `tests/`, and runnable experiments and benchmarks live in `experiments/`. Treat older architecture descriptions and benchmark numbers as historical or aspirational until reproduced against the current checkout. Start with the [development guide](docs/DEVELOPMENT_GUIDE.md) for setup, tests, code navigation, and experiment tracking.
 
 ## Quick Start
 
@@ -63,9 +63,10 @@ Rate limiting uses the client address supplied by the ASGI server and ignores ra
 
 ## Documentation
 
+- **[Project Status and Roadmap](docs/PROJECT_STATUS_AND_ROADMAP.md)** — current prototype maturity, implemented building blocks, open research questions, and practical next steps.
 - **[Development Guide](docs/DEVELOPMENT_GUIDE.md)** — onboarding, test commands, subsystem map, and workflow.
-- **[System Documentation](docs/SYSTEM_DOCUMENTATION.md)** — architecture and subsystem reference.
-- **[Research Foundation](docs/GENESIS_RESEARCH_FOUNDATION.md)** — theoretical background and research goals.
+- **[System Documentation](docs/SYSTEM_DOCUMENTATION.md)** — system overview; verify specific behavior against code and tests.
+- **[Research Foundation](docs/GENESIS_RESEARCH_FOUNDATION.md)** — theoretical background and research hypotheses, not a report of achieved capabilities.
 - **[Contributing Guide](CONTRIBUTING.md)** — how to contribute code, experiments, and benchmarks.
 
 ## Community & Governance

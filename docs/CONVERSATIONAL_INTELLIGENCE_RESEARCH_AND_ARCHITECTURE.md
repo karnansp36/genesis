@@ -1,18 +1,24 @@
-# GENESIS: COMPLETE CONVERSATIONAL INTELLIGENCE RESEARCH & ARCHITECTURE
+# Genesis Core: Conversational Intelligence Research and Architecture
 
-> **Document Type:** Research & Architectural Specification  
+> **Document Type:** Research and proposed architecture
 > **Target Subsystem:** Genesis Communication & Conversational Intelligence Subsystem (CCS / `src/genesis/communication`)  
-> **Authors:** Genesis Neuro-Symbolic Cognitive Architecture Group  
-> **Date:** November 2026  
-> **Version:** 3.0.0-Enterprise  
+> **Status:** Early prototype and ongoing research; not production-ready
+> **Last updated:** December 2026
+
+> This document mixes literature review, design proposals, and older project
+> descriptions. It is not evidence that open-ended conversational intelligence,
+> zero hallucinations, or the full architecture has been achieved. Prototype
+> modules exist, but their integration and reliability vary. See the
+> [Project Status and Roadmap](PROJECT_STATUS_AND_ROADMAP.md) for what is present
+> and what remains unproven.
 
 ---
 
-
-
 ## Executive Summary
 
-True open-ended conversational intelligence cannot be achieved by superficial sequence-to-sequence text generation or rigid task-oriented slot-filling. Human communication is an emergent, multi-layered cognitive phenomenon governed by:
+This research note explores a modular design for conversational systems. It uses
+the following areas as research dimensions, not as claims that Genesis currently
+solves them:
 1. **Linguistic & Morphosyntactic Perception:** Resolving lexical heads, dependencies, and compositional semantics.
 2. **Pragmatics & Speech Acts:** Inferring illocutionary force (Austin, Searle), conversational implicatures (Grice), and indirect requests.
 3. **Dialogue State & Common Ground:** Maintaining shared mental models, mutual beliefs (Clark's Grounding), discourse history, and coreference chains.
@@ -21,7 +27,11 @@ True open-ended conversational intelligence cannot be achieved by superficial se
 6. **Surface Realization & NLG:** Generating coherent, syntactically varied, discourse-connected language grounded strictly in verified memory.
 7. **Reflective Self-Evaluation:** Quantitatively scoring conversations across faithfulness, empathy, coherence, and safety without hallucination.
 
-This report studies seven seminal conversational and language systems—**Uber Plato**, **Meta ParlAI**, **ConvLab-3**, **spaCy**, **Sentence-Transformers**, **LangGraph**, and **DeepEval**—extracts their reusable algorithmic primitives, identifies critical gaps in Genesis's existing codebase, and designs an integrated, zero-external-API, neuro-symbolic conversational intelligence architecture.
+The note reviews **Uber Plato**, **Meta ParlAI**, **ConvLab-3**, **spaCy**,
+**Sentence-Transformers**, **LangGraph**, and **DeepEval**, and proposes ideas for
+experimentation in Genesis. Any component described below must be verified
+against the current source, tests, and measured behavior. The proposed stack is
+not a completed or validated end-to-end architecture.
 
 ---
 
@@ -137,23 +147,24 @@ graph TD
 
 ## 2. Comparative Matrix: Strengths & Limitations
 
-| Dimension | Plato (Uber) | ParlAI (Meta) | ConvLab-3 | spaCy | LangGraph | DeepEval | **Genesis Target Architecture** |
+| Dimension | Plato (Uber) | ParlAI (Meta) | ConvLab-3 | spaCy | LangGraph | DeepEval | **Genesis Research Target (Unverified)** |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Primary Goal** | Task-oriented dialogue | Research / Multi-task | Multi-domain TOD | Linguistic parsing | Agent workflows | LLM test evaluation | **Grounded Open-Ended Conversational Intelligence** |
-| **External API / GPU Cost** | High (Torch models) | Extremely High (LLMs) | High (Transformers) | Low (CPU optimized) | Variable (API based) | Variable (API based) | **$0.00 (Pure Neuro-Symbolic / CPU)** |
-| **Epistemic Truthfulness** | Moderate (Slot values) | Very Poor (Hallucination) | Moderate (DB lookup) | N/A | Variable (Prompting) | High (Validation) | **100% Invariant Grounded in Ledger & KB** |
-| **Empathy & Emotion** | None | High (EmpatheticDialogues)| None | None | None | Metric only | **Systematic Appraisal & Social Regulation** |
-| **Pragmatic Understanding** | Basic (Slot intents) | Implicit (Neural) | Moderate (Dialogue acts) | Dependency rules | Conditional branching | Metric only | **Gricean Maxims & Speech-Act Illocution** |
-| **Long-Term Memory** | Session only | Episodic memory modules| Session only | N/A | Checkpointed state | Metric only | **Dual Memory: Episodic Hash-Chain + Semantic Triples** |
-| **Discourse Trajectories** | Fixed agenda | Open unconstrained | Slot agendas | N/A | Graph transitions | Test suites | **Mixed-Initiative Multi-Strategy Planner** |
+| **Primary Goal** | Task-oriented dialogue | Research / Multi-task | Multi-domain TOD | Linguistic parsing | Agent workflows | LLM test evaluation | **Explore grounded conversational behavior; broad ability not established** |
+| **External API / GPU Cost** | High (Torch models) | Extremely High (LLMs) | High (Transformers) | Low (CPU optimized) | Variable (API based) | Variable (API based) | **Measure per workflow; no blanket project-wide claim** |
+| **Epistemic Truthfulness** | Moderate (Slot values) | Variable by model/task | Moderate (DB lookup) | N/A | Variable (Prompting) | Evaluation capability | **Grounding is a target requiring independent measurement** |
+| **Empathy & Emotion** | None | Dataset/model dependent | None | None | None | Metric only | **Prototype appraisal components; quality unestablished** |
+| **Pragmatic Understanding** | Basic (Slot intents) | Implicit (Neural) | Moderate (Dialogue acts) | Dependency rules | Conditional branching | Metric only | **Prototype rules; robustness unestablished** |
+| **Long-Term Memory** | Session only | Episodic memory modules| Session only | N/A | Checkpointed state | Metric only | **Memory components exist; cross-system retention unverified** |
+| **Discourse Trajectories** | Fixed agenda | Open unconstrained | Slot agendas | N/A | Graph transitions | Test suites | **Multi-turn planning is a research target** |
 
 ---
 
-## 3. Gap Analysis in Genesis
+## 3. Historical Gap Analysis and Research Questions
 
-Prior to this upgrade, Genesis possessed foundational NLP modules and the 5-layer `HumanDialogueEngine`, but suffered from specific architectural omissions:
+The following list came from an earlier design iteration. It is not a current
+audit and should not be read as a claim that the listed gaps remain unchanged:
 
-1. **Stubbed Communication Gateway:** [`gateway.py`](file:///wsl$/Ubuntu/home/kalki/aura/src/genesis/communication/gateway.py) was an unimplemented stub, forcing tests and users to bypass the 7-layer communication pipeline and invoke `HumanDialogueEngine` directly.
+1. **Communication Gateway:** [`gateway.py`](../src/genesis/communication/gateway.py) was described as a stub in the original draft. It now contains a prototype pipeline; this historical observation is not a current code assessment.
 2. **Coarse-Grained Pragmatics:** The intent parser classified utterances using surface regex heuristics, failing to detect indirect speech acts (e.g., *"It's quite chilly in here"* as a request to close the window, or *"I don't know anything about recursion"* as a pedagogy request).
 3. **Absence of Systematic Affective Appraisal:** No structured representation of user emotion or social sentiment beyond basic dictionary lookups.
 4. **Lack of Common Ground Tracking:** Herbert Clark's grounding theory (presentations, acknowledgments, mutual beliefs, and repair signals) was absent from multi-turn state.
@@ -162,9 +173,11 @@ Prior to this upgrade, Genesis possessed foundational NLP modules and the 5-laye
 
 ---
 
-## 4. Integrated Conversational Intelligence Architecture
+## 4. Proposed Conversational Architecture
 
-The new Genesis Conversational Intelligence architecture integrates the 7 reference frameworks into Genesis’s existing 7-layer neuro-symbolic cognitive architecture:
+The diagram below is a target design for research. The current repository has
+communication modules and orchestration code, but this diagram does not assert
+that every stage is implemented, connected, reliable, or evaluated.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -209,33 +222,42 @@ The new Genesis Conversational Intelligence architecture integrates the 7 refere
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Detailed Component Specifications
+### Proposed Component Specifications
 
-#### A. Speech Act & Pragmatics Engine (`aura.communication.dialogue.pragmatics`)
-Classifies inputs into Searle’s five fundamental communicative categories:
+The subsections below describe candidate designs and evaluation ideas. Their
+presence in this document is not a statement that they are implemented as
+specified.
+
+#### A. Speech Act & Pragmatics Research (`src/genesis/communication/dialogue/pragmatics.py`)
+The prototype includes a pragmatics module. Further research could test how well
+it classifies Searle’s five communicative categories:
 - **Assertives:** Informing, claiming, stating beliefs.
 - **Directives:** Requests, commands, queries, invitations.
 - **Commissives:** Promises, commitments, offers.
 - **Expressives:** Apologies, greetings, gratitude, emotional disclosures.
 - **Declarations:** Direct modifications of conversational state.
-Decodes Gricean Conversational Maxims (Quality, Quantity, Relevance, Manner) to detect sarcasm, understatement, and indirect speech acts.
+Reliable detection of Gricean implicature, sarcasm, understatement, and indirect
+speech acts remains an evaluation goal, not an established capability.
 
-#### B. Affective & Social Alignment Engine (`aura.communication.dialogue.affect`)
-Implements the 32 appraisal classes from Meta’s EmpatheticDialogues:
+#### B. Affective & Social Alignment Research (`src/genesis/communication/dialogue/affect.py`)
+The prototype includes affect-related components. A 32-class appraisal taxonomy
+is a design reference, not a validated classifier:
 - **Positive:** *proud, excited, joyful, grateful, hopeful, confident, content, impressed*.
 - **Negative:** *frustrated, anxious, lonely, devastated, angry, ashamed, jealous, disgusted*.
 - **Neutral/Reflective:** *nostalgic, curious, surprised, sentimental, pensive*.
-Computes valence ($[-1.0, 1.0]$), arousal ($[0.0, 1.0]$), and dominance ($[0.0, 1.0]$) to inform conversational pacing and empathy formulation.
+Valence, arousal, and dominance estimates require validation against independent
+labels before being treated as meaningful measures of user emotion.
 
-#### C. Clark Common Ground & Discourse Tracker (`aura.communication.dialogue.grounding`)
-Maintains four operational states for every shared topic and entity:
+#### C. Common Ground & Discourse Research (`src/genesis/communication/dialogue/grounding.py`)
+The proposed model uses four states for shared topics and entities:
 1. `PROPOSED`: Introduced by one participant.
 2. `ACKNOWLEDGED`: Received and acknowledged by the other.
 3. `CONFIRMED`: Explicitly ratified or built upon; belongs to **Mutual Common Ground**.
 4. `CHALLENGED_OR_REPAIRED`: Contested or corrected; triggers clarification sub-dialogue.
 
-#### D. Socratic & Argumentation Engine (`aura.communication.response.socratic`)
-Implements two advanced pedagogical and intellectual modes:
+#### D. Socratic & Argumentation Research (`src/genesis/communication/response/socratic.py`)
+These are proposed behaviors to evaluate, not claims of advanced tutoring or
+argumentation:
 1. **Socratic Tutoring:** When a learner struggles or seeks to understand a concept, Genesis avoids dumping definitions. Instead, it provides scaffolding:
    - Identify the user’s current mental model.
    - Pose a guiding question about a core prerequisite.
@@ -246,9 +268,9 @@ Implements two advanced pedagogical and intellectual modes:
    - **Warrant:** The underlying relational principle connecting evidence to claim.
    - **Counter-perspective:** Thoughtful consideration of opposing arguments.
 
-#### E. DeepEval-Inspired Evaluator (`aura.communication.evaluation.conversational_evaluator`)
-Quantitatively grades every turn along five orthogonal axes:
-- $\text{Score}_{\text{Faithfulness}} \in [0.0, 1.0]$ (100% required: 0 hallucinated facts).
+#### E. DeepEval-Inspired Evaluation (`src/genesis/communication/evaluation/conversational_evaluator.py`)
+Candidate evaluation dimensions include:
+- $\text{Score}_{\text{Faithfulness}} \in [0.0, 1.0]$ (requires a defensible evidence and scoring procedure; no zero-hallucination guarantee).
 - $\text{Score}_{\text{PragmaticAlignment}} \in [0.0, 1.0]$ (Appropriate illocutionary response).
 - $\text{Score}_{\text{Empathy}} \in [0.0, 1.0]$ (Validation of emotional state).
 - $\text{Score}_{\text{DiscourseCoherence}} \in [0.0, 1.0]$ (Coreference and topic retention).
@@ -256,23 +278,36 @@ Quantitatively grades every turn along five orthogonal axes:
 
 ---
 
-## 5. Incremental Implementation Plan
+## 5. Implementation Status and Next Work
 
-| Phase | Milestone | Files Impacted | Deliverables |
-| :--- | :--- | :--- | :--- |
-| **Phase 1** | **Communication Gateway Wiring** | `src/genesis/communication/gateway.py` | Full end-to-end pipeline wiring (`Perceive ➔ Semantics ➔ Dialogue ➔ Response ➔ Realize`). |
-| **Phase 2** | **Pragmatics & Affective Subsystems** | `src/genesis/communication/dialogue/pragmatics.py`, `affect.py` | 32-class emotional appraisal, Searle speech acts, Gricean implicature decoder. |
-| **Phase 3** | **Clark Common Ground & Discourse Tracking** | `src/genesis/communication/dialogue/grounding.py`, `reference_resolution.py`, `topic_tracking.py` | Multi-turn coreference resolution, mutual belief stack, clarification sub-dialogues. |
-| **Phase 4** | **Socratic Tutoring & Toulmin Argumentation** | `src/genesis/communication/response/socratic.py`, `argumentation.py`, `planner.py` | Scaffolding hint generator, claim-warrant-rebuttal generator, BlendedSkillTalk router. |
-| **Phase 5** | **Microplanning & Surface Realization** | `src/genesis/communication/generation/sentence_planner.py`, `realization.py` | Discourse connective injection, grammatical realization, lexical non-repetition. |
-| **Phase 6** | **DeepEval Multi-Turn Evaluation Suite** | `tests/unit/test_conversational_intelligence_deep.py`, `experiments/benchmark_conversational_intelligence.py` | 50+ realistic multi-turn human conversation benchmark spanning casual, emotional, technical, and adversarial domains. |
+Source directories include a communication gateway, dialogue and semantics
+modules, response planning, generation, and evaluation. Their presence does not
+prove that all seven stages or the metrics below behave as designed.
 
----
+| Work area | Current status | Next validation step |
+| --- | --- | --- |
+| Language normalization, tokenization, and structured parsing | Prototype components exist | Measure behavior on varied, held-out language examples and document known limits. |
+| Dialogue state, pragmatics, and affect | Prototype components exist | Test ambiguity, topic changes, references, and failure cases across complete conversations. |
+| Response planning and generation | Prototype components exist | Evaluate factuality, relevance, grammar, refusal behavior, and unsupported claims against independent test cases. |
+| Gateway/orchestrator integration | Entry points exist in the source | Trace and test one end-to-end path, including memory and error handling. |
+| Multi-turn evaluation | Evaluation/test code exists; broad reliability is unestablished | Use a maintained, independently designed benchmark with transparent scoring and baselines. |
 
-## 6. Verification & Invariant Protections
+These are work areas, not completion commitments or release dates. Track actual
+progress in [Project Status and Roadmap](PROJECT_STATUS_AND_ROADMAP.md).
 
-To adhere strictly to Genesis principles:
-1. **$0 API Cost:** All algorithms use deterministic heuristics, graph walks, and lightweight neuro-symbolic methods on CPU.
-2. **Zero-Forgetting Guarantee:** Every conversation turn continues to be hashed and appended to `data/genesis/episodic_ledger.jsonl`.
-3. **Zero-Hallucination Invariant:** Factual assertions must map to validated triples in `SemanticMemory` or explicit user common ground.
-4. **Honest Embodiment:** Any physical action request (*"Make me coffee"*, *"Turn off lights"*) is met with an honest acknowledgment of software embodiment and constructive virtual assistance.
+## 6. Verification Targets (Not Guarantees)
+
+The following are useful goals for experiments; none should be presented as a
+current invariant without evidence:
+
+1. **Grounding:** Measure whether factual statements are supported by the
+   provided memory or cited sources, including when evidence is absent or
+   contradictory.
+2. **Retention:** Test memory behavior across restarts, revisions, and sequential
+   tasks. Append-only records do not by themselves prove that learned capability
+   is retained.
+3. **Cost and dependencies:** Record network calls and optional dependencies for
+   the exact workflow under test; do not generalize a local run to the whole
+   project.
+4. **Honesty and safety:** Test uncertainty, unsupported questions, sensitive
+   requests, and physical-action requests explicitly.

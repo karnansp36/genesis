@@ -131,12 +131,13 @@ A unit test passing demonstrates the tested behavior under that test; it does no
 Use these as the maintained entry points:
 
 - `README.md` — short project introduction, setup, common commands, and links.
+- `docs/PROJECT_STATUS_AND_ROADMAP.md` — current prototype maturity, evidence limits, and next work.
 - `docs/DEVELOPMENT_GUIDE.md` — onboarding and day-to-day contribution/tracking workflow.
-- `docs/SYSTEM_DOCUMENTATION.md` — broad system reference; verify specific statements against current code.
+- `docs/SYSTEM_DOCUMENTATION.md` — code navigation and system overview; verify specific statements against current code.
 - `docs/CHANGELOG.md` — historical change log.
-- `docs/LIVE_SYSTEM_STATUS.md` — generated snapshot; regenerate with `python -m genesis doc-sync` and review the result.
+- `docs/LIVE_SYSTEM_STATUS.md` — generated source-directory inventory, not runtime health; regenerate with `python -m genesis doc-sync` and review the result.
 
-Other files in `docs/` are supporting design or research notes. Do not add another overlapping overview when a focused update to an existing canonical document will do.
+Other files in `docs/` are supporting design or research notes. Their architecture, benchmark, and capability descriptions may be aspirational or historical; use the status document and current source/tests to distinguish plans from verified behavior. Do not add another overlapping overview when a focused update to an existing canonical document will do.
 
 ## 9. Copyable work tracker
 
