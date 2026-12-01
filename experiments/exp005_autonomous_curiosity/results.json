@@ -1,0 +1,13 @@
+{
+  "experiment": "EXP_005_AUTONOMOUS_CURIOSITY",
+  "passed": true,
+  "domain": "Distributed Systems",
+  "gaps_detected_count": 2,
+  "top_prioritized_goal": "State Machine Replication",
+  "curiosity_query": "What is State Machine Replication and what are its core principles?",
+  "expected_information_gain": 0.85,
+  "cycle_status": "COMPLETED",
+  "gap_resolved": true,
+  "uncertainty_reduced": true,
+  "execution_time_sec": 2.278
+}

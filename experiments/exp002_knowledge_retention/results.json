@@ -1,0 +1,11 @@
+{
+  "experiment": "EXP_002_KNOWLEDGE_RETENTION",
+  "passed": true,
+  "concept": "DiscreteFourierTransform",
+  "recalled_successfully": true,
+  "found_in_semantic_search": true,
+  "ledger_cryptographic_integrity": true,
+  "record_version": 1,
+  "record_confidence": 0.95,
+  "execution_time_sec": 4.389
+}

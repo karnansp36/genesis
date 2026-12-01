@@ -1,0 +1,86 @@
+[
+  {
+    "id": "scenario_01_misspelled",
+    "category": "Misspelled messages",
+    "input": "plz halp me check the databse probelm definately",
+    "expected_intent": "report_issue",
+    "requires_clarification": false
+  },
+  {
+    "id": "scenario_02_incomplete",
+    "category": "Incomplete messages",
+    "input": "can you maybe...",
+    "expected_intent": "general_conversation",
+    "requires_clarification": true
+  },
+  {
+    "id": "scenario_03_oneword",
+    "category": "One-word follow-ups",
+    "input": "Why?",
+    "expected_intent": "seek_clarification",
+    "requires_clarification": false
+  },
+  {
+    "id": "scenario_04_implicit",
+    "category": "Implicit requests",
+    "input": "It is getting very slow in here and the server is failing",
+    "expected_intent": "report_issue",
+    "requires_clarification": false
+  },
+  {
+    "id": "scenario_05_pronoun",
+    "category": "Pronoun resolution",
+    "input": "Is it running properly?",
+    "expected_intent": "query_status",
+    "requires_clarification": false
+  },
+  {
+    "id": "scenario_06_topic_change",
+    "category": "Topic changes",
+    "input": "Actually, let's switch over to discuss the Docker deployment",
+    "expected_intent": "general_conversation",
+    "requires_clarification": false
+  },
+  {
+    "id": "scenario_07_ambiguous",
+    "category": "Multiple possible interpretations",
+    "input": "Bank",
+    "expected_intent": "general_conversation",
+    "requires_clarification": true
+  },
+  {
+    "id": "scenario_08_long_running",
+    "category": "Long-running conversations",
+    "input": "Continuing from our earlier discussion, please verify the pipeline",
+    "expected_intent": "execute_command",
+    "requires_clarification": false
+  },
+  {
+    "id": "scenario_09_contradictory",
+    "category": "Contradictory statements",
+    "input": "The server is running fine but it is completely stopped",
+    "expected_intent": "report_issue",
+    "requires_clarification": true
+  },
+  {
+    "id": "scenario_10_correction",
+    "category": "User corrections",
+    "input": "No, I meant the Nginx reverse proxy, not the database",
+    "expected_intent": "correction",
+    "requires_clarification": false
+  },
+  {
+    "id": "scenario_11_unresolved_goals",
+    "category": "Unresolved goals",
+    "input": "What is pending on our previous task?",
+    "expected_intent": "query_status",
+    "requires_clarification": false
+  },
+  {
+    "id": "scenario_12_temporal",
+    "category": "Temporal references",
+    "input": "Did the error happen yesterday or today?",
+    "expected_intent": "query_information",
+    "requires_clarification": false
+  }
+]

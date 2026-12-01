@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA // Parallel Agent & Live Process Monitor</title>
+  <link rel="stylesheet" href="/static/css/monitor.css" />
+</head>
+<body>
+  <header class="monitor-header">
+    <div class="header-left">
+      <a class="back-btn" href="/">← Back to Chat</a>
+      <div>
+        <div class="brand-title">📡 Parallel Agent & Live Process Monitor</div>
+        <div class="brand-sub">Real-time multi-group orchestration, background jobs & AI response artifacts</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="sse-pill">
+        <span class="live-dot" id="sseDot"></span>
+        <span id="sseLabel">Connecting...</span>
+        <div class="live-eq" id="liveEqualizer" title="Live process activity">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <button class="btn-sync" id="btnSyncAll">↻ Sync Now</button>
+    </div>
+  </header>
+
+  <main class="monitor-container">
+    <!-- Top KPI Row -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Missions</div>
+        <div class="kpi-value" id="kpiMissions">0</div>
+        <div class="kpi-sub" id="kpiMissionsSub">0 tracked missions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Parallel Groups</div>
+        <div class="kpi-value" id="kpiGroups">0</div>
+        <div class="kpi-sub" id="kpiGroupsSub">0 parallel groups</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Working Agents</div>
+        <div class="kpi-value" id="kpiAgents">0</div>
+        <div class="kpi-sub" id="kpiAgentsSub">0 total spawned</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Background Jobs</div>
+        <div class="kpi-value" id="kpiJobs">0</div>
+        <div class="kpi-sub" id="kpiJobsSub">0 background jobs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Saved Artifacts</div>
+        <div class="kpi-value" id="kpiArtifacts">0</div>
+        <div class="kpi-sub">data/artifacts/</div>
+      </div>
+    </section>
+
+    <!-- Animated Live Process Flow -->
+    <section class="pipeline-panel">
+      <div class="panel-header">
+        <div class="panel-title">⚡ Live Execution Pipeline</div>
+        <div class="panel-sub" id="pipelineSub">System standing by</div>
+      </div>
+      <div class="pipeline-track" id="pipelineTrack"></div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Left: Parallel Agent Groups & Background Jobs -->
+      <div class="side-stack">
+        <section class="section-panel">
+          <div class="panel-header">
+            <div class="panel-title">👥 Parallel Agent Groups</div>
+            <div class="panel-sub">Each group & its worker agents running in parallel</div>
+          </div>
+          <div class="groups-grid" id="groupsGrid">
+            <div class="empty-note">Connecting to live group stream...</div>
+          </div>
+        </section>
+
+        <section class="section-panel">
+          <div class="panel-header">
+            <div class="panel-title">⚙️ Background Jobs</div>
+            <div class="panel-sub">Crawls, model pulls & async tasks</div>
+          </div>
+          <div id="jobsList">
+            <div class="empty-note">No background jobs recorded.</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Live Event Stream, Artifacts & Results Storage -->
+      <div class="side-stack">
+        <section class="section-panel">
+          <div class="panel-header">
+            <div class="panel-title">📡 Live Event Stream</div>
+            <div class="panel-sub">SSE real-time feed</div>
+          </div>
+          <div class="event-feed" id="eventFeed">
+            <div class="empty-note">Waiting for live events...</div>
+          </div>
+        </section>
+
+        <section class="section-panel">
+          <div class="panel-header">
+            <div class="panel-title">📄 AI Response Artifacts</div>
+            <div class="panel-sub">data/artifacts/</div>
+          </div>
+          <div id="artifactsList">
+            <div class="empty-note">Loading artifacts...</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Artifact Preview Modal -->
+  <div class="modal-backdrop" id="artifactModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">Artifact Preview</strong>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="modalDownload" class="back-btn" href="#" download>⬇ Download</a>
+          <button class="back-btn" id="modalClose" type="button">✕ Close</button>
+        </div>
+      </div>
+      <pre class="modal-body" id="modalBody"></pre>
+    </div>
+  </div>
+
+  <script type="module">
+    import { MonitorStreamClient } from "/static/js/monitor_stream.js";
+    import {
+      renderConnectionState,
+      renderTelemetrySnapshot,
+      renderArtifacts,
+    } from "/static/js/monitor_renderer.js";
+
+    const client = new MonitorStreamClient({
+      onConnectionChange: renderConnectionState,
+      onSnapshot: renderTelemetrySnapshot,
+      onArtifacts: renderArtifacts,
+    });
+
+    document.getElementById("btnSyncAll")?.addEventListener("click", () => {
+      client.refreshAll();
+    });
+
+    const modal = document.getElementById("artifactModal");
+    document.getElementById("modalClose")?.addEventListener("click", () => {
+      modal?.classList.remove("open");
+    });
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    client.start();
+  </script>
+</body>
+</html>

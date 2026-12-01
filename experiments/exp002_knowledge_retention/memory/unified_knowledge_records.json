@@ -1,0 +1,39 @@
+{
+  "rec_discretefouriertransform": {
+    "record_id": "rec_discretefouriertransform",
+    "concept_or_skill": "discretefouriertransform",
+    "category": "concept",
+    "source": "perceptual_observation",
+    "evidence": "The Discrete Fourier Transform converts a finite sequence of equally-spaced samples into frequency components.",
+    "confidence": 0.95,
+    "uncertainty": 0.05,
+    "relationships": [
+      {
+        "subject": "DiscreteFourierTransform",
+        "predicate": "is_a",
+        "object": "verified_concept"
+      },
+      {
+        "subject": "DiscreteFourierTransform",
+        "predicate": "governs",
+        "object": "Signal Processing"
+      }
+    ],
+    "dependencies": [],
+    "validation_status": "empirically_verified",
+    "counterexamples": [],
+    "version": 1,
+    "created_at": 1794424449.7177153,
+    "updated_at": 1794424449.7177153,
+    "provenance_history": [
+      {
+        "version": 1,
+        "timestamp": 1794424449.7177153,
+        "source": "perceptual_observation",
+        "evidence": "The Discrete Fourier Transform converts a finite sequence of equally-spaced samples into frequency components.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      }
+    ]
+  }
+}

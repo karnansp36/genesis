@@ -1,0 +1,22 @@
+{
+  "experiment": "EXP_001_CONCEPT_LEARNING",
+  "passed": true,
+  "seed": 42,
+  "ground_truth_rule": [
+    "swap_pairs",
+    "reverse"
+  ],
+  "discovered_rule": [
+    "swap_pairs",
+    "reverse"
+  ],
+  "handwritten_code_used": false,
+  "inductive_search_evaluations": 49,
+  "search_time_ms": 0.25,
+  "sandbox_verification_time_ms": 241.58,
+  "held_out_eval_time_ms": 213.21,
+  "held_out_cases_count": 10,
+  "generalization_accuracy": 1.0,
+  "recall_after_restart_verified": true,
+  "total_execution_time_sec": 2.48
+}

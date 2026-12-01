@@ -1,0 +1,71 @@
+{
+  "rec_quantum_superposition": {
+    "record_id": "rec_quantum_superposition",
+    "concept_or_skill": "quantum superposition",
+    "category": "concept",
+    "source": "ieee_quantum_journal",
+    "evidence": "Quantum error correction requires physical qubit redundancy. Quantum superposition causes exponential Hilbert space dimension scaling.",
+    "confidence": 0.92,
+    "uncertainty": 0.08,
+    "relationships": [
+      {
+        "subject": "Quantum Superposition",
+        "predicate": "causes",
+        "object": "state_scaling"
+      },
+      {
+        "subject": "Superconducting Qubits",
+        "predicate": "requires",
+        "object": "cryogenic_cooling"
+      }
+    ],
+    "dependencies": [],
+    "validation_status": "empirically_verified",
+    "counterexamples": [],
+    "version": 5,
+    "created_at": 1794420842.8299725,
+    "updated_at": 1794424451.8217382,
+    "provenance_history": [
+      {
+        "version": 1,
+        "timestamp": 1794420842.8299725,
+        "source": "ieee_quantum_journal",
+        "evidence": "Quantum error correction requires physical qubit redundancy. Quantum superposition causes exponential Hilbert space dimension scaling.",
+        "confidence": 0.92,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 2,
+        "timestamp": 1794421052.5130777,
+        "source": "ieee_quantum_journal",
+        "evidence": "Quantum error correction requires physical qubit redundancy. Quantum superposition causes exponential Hilbert space dimension scaling.",
+        "confidence": 0.92,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 3,
+        "timestamp": 1794421115.6816087,
+        "source": "ieee_quantum_journal",
+        "evidence": "Quantum error correction requires physical qubit redundancy. Quantum superposition causes exponential Hilbert space dimension scaling.",
+        "confidence": 0.92,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 4,
+        "timestamp": 1794421161.9994903,
+        "source": "ieee_quantum_journal",
+        "evidence": "Quantum error correction requires physical qubit redundancy. Quantum superposition causes exponential Hilbert space dimension scaling.",
+        "confidence": 0.92,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 5,
+        "timestamp": 1794424451.8217382,
+        "source": "ieee_quantum_journal",
+        "evidence": "Quantum error correction requires physical qubit redundancy. Quantum superposition causes exponential Hilbert space dimension scaling.",
+        "confidence": 0.92,
+        "status": "empirically_verified"
+      }
+    ]
+  }
+}

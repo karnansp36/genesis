@@ -1,0 +1,22 @@
+{
+  "baseline_evals": 6,
+  "final_evals": 5,
+  "total_improvement": 0.16666666666666666,
+  "promotions": 1,
+  "gate_passed": true,
+  "champion_genome": {
+    "complexity_weight": 1.0,
+    "error_weight": 100.0,
+    "primitive_weights": {
+      "reverse": 1.061245062938613,
+      "shift_1": 1.0,
+      "shift_2": 1.0,
+      "swap_pairs": 1.0,
+      "repeat_2": 1.0,
+      "mirror": 1.0
+    },
+    "generation": 1,
+    "total_evals_on_benchmark": 5,
+    "benchmark_solve_rate": 1.0
+  }
+}

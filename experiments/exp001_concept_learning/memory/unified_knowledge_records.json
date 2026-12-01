@@ -1,0 +1,39 @@
+{
+  "rec_pairwiseswapandreversal": {
+    "record_id": "rec_pairwiseswapandreversal",
+    "concept_or_skill": "pairwiseswapandreversal",
+    "category": "skill",
+    "source": "inductive_synthesis_engine",
+    "evidence": "Discovered primitive composition ['swap_pairs', 'reverse'] with 100% training & held-out accuracy.",
+    "confidence": 0.95,
+    "uncertainty": 0.05,
+    "relationships": [
+      {
+        "subject": "PairwiseSwapAndReversal",
+        "predicate": "composed_of",
+        "object": "swap_pairs -> reverse"
+      },
+      {
+        "subject": "PairwiseSwapAndReversal",
+        "predicate": "evaluations_needed",
+        "object": "49"
+      }
+    ],
+    "dependencies": [],
+    "validation_status": "empirically_verified",
+    "counterexamples": [],
+    "version": 1,
+    "created_at": 1794424447.4230566,
+    "updated_at": 1794424447.4230566,
+    "provenance_history": [
+      {
+        "version": 1,
+        "timestamp": 1794424447.4230566,
+        "source": "inductive_synthesis_engine",
+        "evidence": "Discovered primitive composition ['swap_pairs', 'reverse'] with 100% training & held-out accuracy.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "rec_proportionalnegativefeedback": {
+    "record_id": "rec_proportionalnegativefeedback",
+    "concept_or_skill": "proportionalnegativefeedback",
+    "category": "skill",
+    "source": "Mechanical Engineering",
+    "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+    "confidence": 0.95,
+    "uncertainty": 0.05,
+    "relationships": [
+      {
+        "subject": "ProportionalNegativeFeedback",
+        "predicate": "solves",
+        "object": "oscillation_and_divergence"
+      },
+      {
+        "subject": "ProportionalNegativeFeedback",
+        "predicate": "applies_to",
+        "object": "dynamic_regulation"
+      }
+    ],
+    "dependencies": [],
+    "validation_status": "empirically_verified",
+    "counterexamples": [],
+    "version": 8,
+    "created_at": 1794420850.161006,
+    "updated_at": 1794424451.8272398,
+    "provenance_history": [
+      {
+        "version": 1,
+        "timestamp": 1794420850.161006,
+        "source": "Mechanical Engineering",
+        "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 2,
+        "timestamp": 1794420878.9232934,
+        "source": "Mechanical Engineering",
+        "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 3,
+        "timestamp": 1794420899.1037436,
+        "source": "Mechanical Engineering",
+        "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 4,
+        "timestamp": 1794420952.7544525,
+        "source": "Mechanical Engineering",
+        "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 5,
+        "timestamp": 1794421054.7431872,
+        "source": "Mechanical Engineering",
+        "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 6,
+        "timestamp": 1794421117.895198,
+        "source": "Mechanical Engineering",
+        "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 7,
+        "timestamp": 1794421162.000889,
+        "source": "Mechanical Engineering",
+        "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      },
+      {
+        "version": 8,
+        "timestamp": 1794424451.8272398,
+        "source": "Mechanical Engineering",
+        "evidence": "Negative feedback stabilizes dynamic systems by driving error e = target - current towards zero.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "total_predictions": 0,
+  "total_surprises": 0,
+  "cumulative_prediction_error": 0.0,
+  "transitions": [],
+  "causal_edges": [
+    {
+      "cause": "proportionalnegativefeedback",
+      "effect": "queue_latency_stabilization",
+      "weight": 1.0,
+      "context": "Cloud Infrastructure",
+      "observation_count": 1,
+      "last_observed": 1794424452.2202437
+    }
+  ]
+}

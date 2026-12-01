@@ -1,0 +1,13 @@
+{
+  "experiment": "EXP_006_SELF_EVOLUTION",
+  "passed": true,
+  "target_component": "token_inverted_index",
+  "decision": "PROMOTED",
+  "baseline_q_per_ms": 175.09,
+  "candidate_q_per_ms": 4912.07,
+  "speedup_factor": 28.05,
+  "stages_completed_count": 10,
+  "regression_detected": false,
+  "rollback_preserved": true,
+  "execution_time_sec": 0.418
+}

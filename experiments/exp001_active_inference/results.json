@@ -1,0 +1,130 @@
+{
+  "avg_epistemic_steps": 40.2,
+  "avg_heuristic_steps": 500.0,
+  "avg_random_steps": 122.2,
+  "reduction_vs_random": 0.6710310965630114,
+  "reduction_vs_heuristic": 0.9196,
+  "falsification_gate_passed": true,
+  "runs": [
+    {
+      "policy": "epistemic",
+      "seed": 42,
+      "steps_taken": 38,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "heuristic",
+      "seed": 42,
+      "steps_taken": 500,
+      "discovered_transitions": 1,
+      "total_transitions": 24,
+      "fully_discovered": false
+    },
+    {
+      "policy": "random",
+      "seed": 42,
+      "steps_taken": 125,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "epistemic",
+      "seed": 101,
+      "steps_taken": 30,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "heuristic",
+      "seed": 101,
+      "steps_taken": 500,
+      "discovered_transitions": 1,
+      "total_transitions": 24,
+      "fully_discovered": false
+    },
+    {
+      "policy": "random",
+      "seed": 101,
+      "steps_taken": 108,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "epistemic",
+      "seed": 2024,
+      "steps_taken": 52,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "heuristic",
+      "seed": 2024,
+      "steps_taken": 500,
+      "discovered_transitions": 5,
+      "total_transitions": 24,
+      "fully_discovered": false
+    },
+    {
+      "policy": "random",
+      "seed": 2024,
+      "steps_taken": 191,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "epistemic",
+      "seed": 999,
+      "steps_taken": 37,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "heuristic",
+      "seed": 999,
+      "steps_taken": 500,
+      "discovered_transitions": 1,
+      "total_transitions": 24,
+      "fully_discovered": false
+    },
+    {
+      "policy": "random",
+      "seed": 999,
+      "steps_taken": 93,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "epistemic",
+      "seed": 1337,
+      "steps_taken": 44,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    },
+    {
+      "policy": "heuristic",
+      "seed": 1337,
+      "steps_taken": 500,
+      "discovered_transitions": 4,
+      "total_transitions": 24,
+      "fully_discovered": false
+    },
+    {
+      "policy": "random",
+      "seed": 1337,
+      "steps_taken": 94,
+      "discovered_transitions": 24,
+      "total_transitions": 24,
+      "fully_discovered": true
+    }
+  ]
+}

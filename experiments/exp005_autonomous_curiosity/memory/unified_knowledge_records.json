@@ -1,0 +1,67 @@
+{
+  "rec_raft_consensus": {
+    "record_id": "rec_raft_consensus",
+    "concept_or_skill": "raft consensus",
+    "category": "concept",
+    "source": "seed_note",
+    "evidence": "Raft is an algorithm for managing a replicated log.",
+    "confidence": 0.5,
+    "uncertainty": 0.5,
+    "relationships": [],
+    "dependencies": [
+      "State Machine Replication"
+    ],
+    "validation_status": "untested_hypothesis",
+    "counterexamples": [],
+    "version": 1,
+    "created_at": 1794424454.299443,
+    "updated_at": 1794424454.299443,
+    "provenance_history": [
+      {
+        "version": 1,
+        "timestamp": 1794424454.299443,
+        "source": "seed_note",
+        "evidence": "Raft is an algorithm for managing a replicated log.",
+        "confidence": 0.5,
+        "status": "untested_hypothesis"
+      }
+    ]
+  },
+  "rec_state_machine_replication": {
+    "record_id": "rec_state_machine_replication",
+    "concept_or_skill": "state machine replication",
+    "category": "concept",
+    "source": "perceptual_observation",
+    "evidence": "State Machine Replication ensures deterministic sequential execution across redundant nodes. Every replicated node processes state transitions in identical order.",
+    "confidence": 0.95,
+    "uncertainty": 0.05,
+    "relationships": [
+      {
+        "subject": "State Machine Replication",
+        "predicate": "is_a",
+        "object": "verified_concept"
+      },
+      {
+        "subject": "State Machine Replication",
+        "predicate": "governs",
+        "object": "Distributed Systems"
+      }
+    ],
+    "dependencies": [],
+    "validation_status": "empirically_verified",
+    "counterexamples": [],
+    "version": 1,
+    "created_at": 1794424454.4977894,
+    "updated_at": 1794424454.4977894,
+    "provenance_history": [
+      {
+        "version": 1,
+        "timestamp": 1794424454.4977894,
+        "source": "perceptual_observation",
+        "evidence": "State Machine Replication ensures deterministic sequential execution across redundant nodes. Every replicated node processes state transitions in identical order.",
+        "confidence": 0.95,
+        "status": "empirically_verified"
+      }
+    ]
+  }
+}

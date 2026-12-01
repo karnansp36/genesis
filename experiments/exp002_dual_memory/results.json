@@ -1,0 +1,13 @@
+{
+  "flat_memory_task1_retention": 0.3333333333333333,
+  "dual_memory_task1_retention": 1.0,
+  "retention_drop": 0.0,
+  "sleep_report": {
+    "episodic_event_count": 6,
+    "procedural_primitives_count": 9,
+    "semantic_relations_count": 0,
+    "contracts_verified": true,
+    "replayed_conversations": 0
+  },
+  "falsification_gate_passed": true
+}

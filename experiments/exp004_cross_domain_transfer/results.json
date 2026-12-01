@@ -1,0 +1,11 @@
+{
+  "experiment": "EXP_004_CROSS_DOMAIN_TRANSFER",
+  "passed": true,
+  "source_domain": "Mechanical Engineering",
+  "target_domain": "Cloud Infrastructure",
+  "concept_transferred": "ProportionalNegativeFeedback",
+  "baseline_steps": 100,
+  "transfer_steps": 10,
+  "transfer_efficiency_gain": 10.0,
+  "execution_time_sec": 0.398
+}

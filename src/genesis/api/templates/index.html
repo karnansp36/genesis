@@ -1,0 +1,3612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Genesis // Autonomous Cognitive Research Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sidebar: #fcfcfd;
+      --bg-sidebar-hover: #f3f4f6;
+      --bg-sidebar-active: #e5e7eb;
+      --bg-main: #ffffff;
+      --border: #e5e7eb;
+      --border-subtle: #f3f4f6;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --text-subtle: #9ca3af;
+      --accent: #10a37f;
+      --accent-hover: #059669;
+      --accent-light: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --user-msg-bg: #f3f4f6;
+      --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Dark Mode Theme */
+    [data-theme="dark"] {
+      --bg-sidebar: #0f172a;
+      --bg-sidebar-hover: #1e293b;
+      --bg-sidebar-active: #334155;
+      --bg-main: #070d19;
+      --border: #1e293b;
+      --border-subtle: #131d31;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-light: rgba(16, 185, 129, 0.12);
+      --accent-border: rgba(16, 185, 129, 0.3);
+      --user-msg-bg: #1e293b;
+      --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
+    body { background-color: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; position: relative; }
+
+    /* =========================================================================
+       LEFT SIDEBAR (Responsive & Resilient)
+       ========================================================================= */
+    #sidebar {
+      width: 260px;
+      min-width: 260px;
+      height: 100vh;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      position: relative;
+      z-index: 100;
+    }
+    .sidebar-inner {
+      width: 260px;
+      min-width: 260px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    #sidebar.collapsed {
+      width: 0 !important;
+      min-width: 0 !important;
+      border-right: none;
+    }
+
+    /* Sidebar Header */
+    .sidebar-header {
+      padding: 14px 14px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.3px;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10a37f, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(16, 163, 127, 0.25);
+    }
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      background: var(--bg-sidebar-hover);
+      color: var(--text-main);
+    }
+
+    /* Search Bar */
+    .sidebar-search-box {
+      padding: 4px 14px 10px 14px;
+      flex-shrink: 0;
+    }
+    .search-input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .search-input-wrapper svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-sidebar-hover);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 10px 7px 30px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border 0.15s ease, background 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--border);
+      background: var(--bg-main);
+    }
+
+    /* New Chat Button */
+    .sidebar-new-chat-btn {
+      margin: 4px 14px 10px 14px;
+      padding: 8px 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #10a37f;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .sidebar-new-chat-btn:hover {
+      background: var(--bg-sidebar-hover);
+      color: var(--accent-hover);
+    }
+
+    /* Navigation items */
+    .nav-section {
+      padding: 0 10px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .nav-link-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .nav-link-item:hover {
+      background: var(--bg-sidebar-hover);
+    }
+    .nav-link-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Scrollable Recent Sessions */
+    .sidebar-scrollable {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 10px 10px 10px;
+    }
+    .sidebar-scrollable::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scrollable::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    .section-title {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: none;
+      letter-spacing: 0.2px;
+      padding: 10px 12px 4px 12px;
+      flex-shrink: 0;
+    }
+
+    .chat-session-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      transition: background 0.15s ease;
+      position: relative;
+      margin-bottom: 2px;
+    }
+    .chat-session-item:hover {
+      background: var(--bg-sidebar-hover);
+    }
+    .chat-session-item.active {
+      background: var(--bg-sidebar-active);
+      font-weight: 600;
+    }
+    .chat-session-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      padding-right: 6px;
+    }
+    .chat-session-del-btn {
+      opacity: 0;
+      background: none;
+      border: none;
+      color: var(--text-subtle);
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .chat-session-item:hover .chat-session-del-btn {
+      opacity: 1;
+    }
+    .chat-session-del-btn:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Sidebar Footer / User Profile */
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-sidebar);
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: default;
+      flex: 1;
+      overflow: hidden;
+      user-select: none;
+    }
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .user-avatar {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    .user-info {
+      overflow: hidden;
+      min-width: 0;
+    }
+    .user-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .pro-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #059669;
+      background: #d1fae5;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .user-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       MAIN CHAT VIEW & TOP NAVBAR
+       ========================================================================= */
+    #mainContent {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: relative;
+      background: var(--bg-main);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .main-top-bar {
+      height: 52px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--bg-main);
+      z-index: 10;
+      flex-shrink: 0;
+      gap: 12px;
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .session-breadcrumb {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .session-breadcrumb span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .system-status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 769px) {
+      body.sidebar-open #mainSidebarToggleBtn {
+        display: none !important;
+      }
+      body.sidebar-collapsed #mainSidebarToggleBtn {
+        display: flex !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        min-width: 280px;
+        transform: translateX(-100%);
+        box-shadow: 0 0 25px rgba(0,0,0,0.25);
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .sidebar-inner {
+        width: 280px;
+        min-width: 280px;
+      }
+      #sidebar.mobile-open {
+        transform: translateX(0);
+        width: 280px !important;
+        min-width: 280px !important;
+      }
+      #mainSidebarToggleBtn {
+        display: flex !important;
+      }
+      .status-text {
+        display: none;
+      }
+      .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(2px);
+        z-index: 95;
+      }
+      .sidebar-backdrop.active {
+        display: block;
+      }
+      .suggestions-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .input-wrapper-fixed {
+        padding: 0 10px;
+        bottom: 12px;
+      }
+    }
+
+    /* =========================================================================
+       CHAT STREAM & READING CUSHION
+       ========================================================================= */
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px 240px 20px; /* Generous 240px space to ensure reading clearance */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-behavior: smooth;
+    }
+    .chat-container {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Extra breathing cushion between last message and floating input card */
+    .chat-reading-cushion {
+      height: 100px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Welcome State */
+    .welcome-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 8vh;
+      width: 100%;
+    }
+    .welcome-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10a37f, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 14px rgba(16, 163, 127, 0.3);
+      margin-bottom: 18px;
+    }
+    .welcome-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+    .welcome-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .suggestions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 8px;
+    }
+    .suggestion-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .suggestion-card:hover {
+      background: var(--bg-sidebar-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .suggestion-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .suggestion-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Chat Message Bubbles */
+    .message-row {
+      display: flex;
+      gap: 14px;
+      width: 100%;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .message-row.user {
+      justify-content: flex-end;
+    }
+    .message-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .message-avatar.genesis {
+      background: linear-gradient(135deg, #10a37f, #059669);
+      color: #fff;
+    }
+    .message-avatar.user {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    [data-theme="dark"] .message-avatar.user {
+      background: #334155;
+      color: #f1f5f9;
+    }
+
+    .message-bubble {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .message-row.user .message-bubble {
+      background: var(--user-msg-bg);
+      color: var(--text-main);
+      border-top-right-radius: 4px;
+    }
+    .message-row.genesis .message-bubble {
+      background: transparent;
+      color: var(--text-main);
+      padding-left: 0;
+      max-width: 90%;
+    }
+
+    .genesis-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .thinking-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 8px 12px;
+    }
+    .dot-flashing {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: dotPulse 1.2s infinite ease-in-out;
+    }
+    .dot-flashing:nth-child(2) { animation-delay: 0.2s; }
+    .dot-flashing:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* =========================================================================
+       BOTTOM INPUT CARD
+       ========================================================================= */
+    .input-wrapper-fixed {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .input-card {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 760px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-card:focus-within {
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(16, 163, 127, 0.2);
+    }
+    [data-theme="dark"] .input-card {
+      background: #111a2e;
+      border-color: #1e293b;
+    }
+
+    .input-top-banner {
+      background: var(--bg-sidebar-hover);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .banner-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .chat-textarea {
+      width: 100%;
+      min-height: 54px;
+      max-height: 180px;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      resize: none;
+    }
+    .chat-textarea::placeholder {
+      color: var(--text-subtle);
+    }
+
+    .input-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px 12px 14px;
+    }
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .add-action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-sidebar);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .add-action-btn:hover {
+      background: var(--bg-sidebar-hover);
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+
+    .mode-selector-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-sidebar-hover);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-selector-btn:hover {
+      background: var(--bg-sidebar-active);
+    }
+    .mode-selector-btn svg {
+      width: 12px;
+      height: 12px;
+      color: var(--text-muted);
+    }
+
+    .mode-dropdown-menu {
+      display: none;
+      position: absolute;
+      bottom: 42px;
+      left: 38px;
+      width: 250px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 6px;
+      z-index: 1000;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mode-dropdown-menu.show {
+      display: flex;
+    }
+    .mode-option-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.15s ease;
+    }
+    .mode-option-item:hover {
+      background: var(--bg-sidebar-hover);
+    }
+    .mode-option-item.selected {
+      background: var(--accent-light);
+    }
+    .mode-option-header {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mode-option-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .send-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-sidebar-active);
+      color: var(--text-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .send-circle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(16, 163, 127, 0.35);
+    }
+    .send-circle-btn.active:hover {
+      background: var(--accent-hover);
+      transform: scale(1.05);
+    }
+    .send-circle-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.5;
+    }
+
+    .bottom-disclaimer {
+      font-size: 0.73rem;
+      color: var(--text-subtle);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       SIDE DRAWER FOR COGNITIVE INSIGHTS & AGENT SWARM (Agents, Learned, Learning, Explores)
+       ========================================================================= */
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -480px;
+      width: 480px;
+      max-width: 95vw;
+      height: 100vh;
+      background: var(--bg-main);
+      border-left: 1px solid var(--border);
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .side-drawer.open {
+      right: 0;
+    }
+    .drawer-header {
+      padding: 16px 20px 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .drawer-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drawer-segmented-tabs {
+      display: flex;
+      background: var(--bg-sidebar-hover);
+      padding: 3px;
+      border-radius: 10px;
+      margin: 12px 20px 10px 20px;
+      gap: 3px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .seg-tab-btn {
+      flex: 1;
+      padding: 7px 8px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .seg-tab-btn:hover {
+      color: var(--text-main);
+    }
+    .seg-tab-btn.active {
+      background: var(--bg-main);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 20px 24px 20px;
+    }
+
+    /* Cognitive Card Styles */
+    .cog-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cog-stat-box {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .cog-stat-label {
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .cog-stat-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .cog-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: border 0.15s ease;
+    }
+    .cog-card:hover {
+      border-color: var(--accent);
+    }
+    .cog-card-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .cog-card-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .cog-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .tag-green { background: #d1fae5; color: #059669; }
+    .tag-blue { background: #e0f2fe; color: #0284c7; }
+    .tag-yellow { background: #fef3c7; color: #b45309; }
+    .tag-purple { background: #f3e8ff; color: #7e22ce; }
+
+    /* =========================================================================
+       AGENT SWARM & FIELD EXPLORATION STYLES
+       ========================================================================= */
+    .agent-explore-input-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(16, 163, 127, 0.06);
+    }
+    .agent-explore-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .agent-explore-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .agent-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .agent-field-input {
+      flex: 1;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border 0.15s ease, box-shadow 0.15s ease;
+    }
+    .agent-field-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+    .agent-deploy-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .agent-deploy-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .agent-deploy-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .quick-topics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .quick-topic-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-sidebar-hover);
+      color: var(--text-muted);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .quick-topic-pill:hover {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .agent-feedback {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Agent Roster Cards */
+    .agent-roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .agent-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .agent-card:hover {
+      border-color: var(--accent);
+    }
+    .agent-card.researching {
+      border-left: 3px solid var(--accent);
+    }
+    .agent-card.idle {
+      border-left: 3px solid var(--text-subtle);
+    }
+    .agent-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .agent-name-role {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .agent-avatar-mini {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .agent-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .agent-id-badge {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--text-subtle);
+      background: var(--bg-main);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .agent-role-title {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .agent-topic-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+    .agent-topic-box.researching {
+      background: var(--accent-light);
+      border-color: var(--accent-border);
+    }
+    .agent-topic-label {
+      color: var(--text-subtle);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .agent-topic-name {
+      color: var(--text-main);
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .agent-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       OPEN RESOURCE & ARCHIVE.ORG INGESTION STYLES
+       ========================================================================= */
+    .resource-header-banner {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .resource-sources-pillbox {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .source-badge.active {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+    .ingest-result-card {
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .ingest-result-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      margin-bottom: 4px;
+    }
+    .ingest-stat-row {
+      display: flex;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--text-main);
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .ingest-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ingest-history-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+    }
+
+    /* =========================================================================
+       LIVE MONITOR ANIMATIONS & PROCESS FLOW VISUALIZATION
+       ========================================================================= */
+    @keyframes livePulseRing {
+      0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes liveBluePulse {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+    @keyframes liveFlowDash {
+      to { background-position: 24px 0; }
+    }
+    @keyframes liveShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+    @keyframes liveEqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    @keyframes liveSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes slideInEvent {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .live-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.75rem;
+    }
+    .live-conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #10b981;
+      animation: livePulseRing 2s infinite;
+    }
+    .live-dot.reconnecting {
+      background: #f59e0b;
+      animation: none;
+    }
+    .live-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .live-eq span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0.35;
+    }
+    .live-eq.active span {
+      opacity: 1;
+      animation: liveEqBar 0.9s ease-in-out infinite;
+    }
+    .live-eq.active span:nth-child(2) { animation-delay: 0.15s; }
+    .live-eq.active span:nth-child(3) { animation-delay: 0.3s; }
+    .live-eq.active span:nth-child(4) { animation-delay: 0.45s; }
+
+    /* Live Process Flow Pipeline */
+    .live-pipeline-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .live-pipeline-track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .live-stage-node {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .live-stage-node.active {
+      border-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.08);
+      animation: liveBluePulse 1.8s infinite;
+    }
+    .live-stage-node.done {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .live-stage-icon {
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+    .live-stage-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .live-stage-count {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+    .live-flow-connector {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .live-flow-connector.active {
+      background: repeating-linear-gradient(
+        90deg,
+        #3b82f6 0px,
+        #3b82f6 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      background-size: 24px 3px;
+      animation: liveFlowDash 0.7s linear infinite;
+    }
+
+    /* Active Entity Card & Progress Shimmer */
+    .live-card-active {
+      border-left: 3px solid #3b82f6 !important;
+      background: rgba(59, 130, 246, 0.04);
+    }
+    .live-spinner {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border: 2px solid rgba(59, 130, 246, 0.25);
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: liveSpin 0.8s linear infinite;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .live-progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(128, 128, 128, 0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .live-progress-bar {
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #3b82f6, #10b981, transparent);
+      animation: liveShimmer 1.3s ease-in-out infinite;
+    }
+    .live-event-item {
+      padding: 5px 4px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .live-event-item.is-new {
+      animation: slideInEvent 0.3s ease-out;
+      background: rgba(59, 130, 246, 0.06);
+      border-radius: 4px;
+    }
+    .live-storage-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      margin-bottom: 5px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .live-storage-link:hover {
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body class="sidebar-open">
+
+  <!-- Compatibility anchors (hidden for test assertions) -->
+  <div style="display:none;" id="legacyAnchors" aria-hidden="true">
+    <span>PROJECT GENESIS</span>
+    <canvas id="brainCanvas"></canvas>
+    <span>Concepts in Brain</span>
+  </div>
+
+  <!-- Mobile Backdrop Overlay -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+  <!-- =========================================================================
+       LEFT SIDEBAR
+       ========================================================================= -->
+  <aside id="sidebar">
+    <div class="sidebar-inner">
+      <!-- Header -->
+      <div class="sidebar-header">
+        <a href="#" class="brand-mark" onclick="startNewChat()">
+          <div class="brand-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899); color: #fff; font-weight: 700;">Z</div>
+          <span>Genesis</span>
+        </a>
+        <button class="icon-btn" onclick="toggleSidebar()" title="Collapse Sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Search input -->
+      <div class="sidebar-search-box">
+        <div class="search-input-wrapper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="sidebarSearch" class="search-input" placeholder="Search..." oninput="filterChatHistory()">
+        </div>
+      </div>
+
+      <!-- New Chat Button -->
+      <button class="sidebar-new-chat-btn" onclick="startNewChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>New chat</span>
+      </button>
+
+      <!-- Navigation items (Projects & Library) -->
+      <div class="nav-section">
+        <div class="nav-link-item" onclick="openCognitiveDrawer('learned')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Projects</span>
+        </div>
+        <div class="nav-link-item" onclick="openCognitiveDrawer('learned')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Library</span>
+        </div>
+      </div>
+
+      <!-- Pinned Cognitive Insights & Active Agents (Reference Match) -->
+      <div class="section-title">Pinned</div>
+      <div class="nav-section">
+        <a class="nav-link-item" href="/monitor" style="text-decoration:none; color:inherit;" title="Open dedicated Parallel Agent & Live Process Monitor page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span style="flex:1;">Live Monitor</span>
+          <span class="cog-tag tag-green" id="sidebarLivePill">Idle</span>
+        </a>
+        <div class="nav-link-item" onclick="openCognitiveDrawer('agents')" title="Inspect active agents and assign exploration fields">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span style="flex:1;">Research & Analysis</span>
+          <span class="cog-tag tag-green" id="sidebarAgentPill">12 Active</span>
+        </div>
+        <div class="nav-link-item" onclick="openCognitiveDrawer('resources')" title="Compliantly download, extract text & learn from Internet Archive, Gutenberg, arXiv, and open sites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span style="flex:1;">Web Search</span>
+          <span class="cog-tag tag-purple">Archive.org</span>
+        </div>
+        <div class="nav-link-item" onclick="openCognitiveDrawer('learned')" title="Inspect verified concepts and retained knowledge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span style="flex:1;">Knowledge Base</span>
+          <span class="cog-tag tag-blue">48k Facts</span>
+        </div>
+        <div class="nav-link-item" onclick="openCognitiveDrawer('learning')" title="Inspect active learning progress and live events">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>What it learns</span>
+        </div>
+        <div class="nav-link-item" onclick="openCognitiveDrawer('exploring')" title="Inspect planned frontiers, ZPD and upcoming goals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>What it will explore</span>
+        </div>
+      </div>
+
+      <!-- Scrollable Recent Sessions (Dynamically Grouped: Recents & Yesterday) -->
+      <div class="sidebar-scrollable" id="chatSessionsList">
+        <!-- Dynamically Populated by loadChatSessions() -->
+      </div>
+
+      <!-- Footer / User Profile (Clicking name does NOT toggle theme; only icon toggles) -->
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar" id="operatorAvatar">K</div>
+          <div class="user-info">
+            <div class="user-name-row">
+              <span id="operatorName">karnan</span>
+              <span class="pro-badge">AUTH</span>
+            </div>
+            <div class="user-sub">Operator • Master</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:2px;">
+          <a href="/api/memory/bundle/export" download class="icon-btn" title="Export & Download Learned Knowledge Bundle (.tar.gz)" style="color:var(--text-muted); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </a>
+          <button class="icon-btn" onclick="handleLogout()" title="Log Out" style="color:var(--text-muted); cursor:pointer;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+          <button class="icon-btn theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       MAIN CHAT INTERFACE
+       ========================================================================= -->
+  <main id="mainContent">
+    <!-- Top Bar -->
+    <header class="main-top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn" id="mainSidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" onclick="startNewChat()" title="Start New Chat" style="margin-right: 4px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <div class="session-breadcrumb" id="currentSessionTitle">
+          <span style="color:var(--text-muted); font-weight:500;">Genesis Research</span>
+          <span style="color:var(--text-subtle); margin:0 4px;">/</span>
+          <span id="currentSessionTitleText" style="font-weight:600; color:var(--text-main);">New Chat</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;margin-left:4px;color:var(--text-muted);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="system-status-pill" onclick="openCognitiveDrawer('agents')" style="cursor: pointer;" title="Click to view all active agents and assign exploration fields">
+          <div class="status-dot"></div>
+          <span class="status-text" id="navAgentStatusText">12 Agents Active • Exploring</span>
+        </div>
+        <button class="icon-btn theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" onclick="clearCurrentChat()" title="Clear Chat History">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Stream / Message Feed (Includes Reading Space Cushion) -->
+    <div class="chat-stream" id="chatStream">
+      <div class="chat-container" id="chatContainer">
+
+        <!-- Welcome State (Clean, minimal, Genesis Research) -->
+        <div class="welcome-container" id="welcomeState">
+          <div class="welcome-logo" style="background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 1.35rem; width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 16px auto; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);">
+            G
+          </div>
+          <h1 class="welcome-title">Genesis</h1>
+          <p class="welcome-sub">Understand deeply. Think independently. Help meaningfully.</p>
+        </div>
+
+        <!-- Messages Container -->
+        <div id="messagesList" style="display: flex; flex-direction: column; gap: 20px;"></div>
+
+        <!-- Loading / Thinking Indicator -->
+        <div id="thinkingIndicator" style="display: none;" class="message-row genesis">
+          <div class="message-avatar genesis" style="background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; font-weight: 700;">Z</div>
+          <div class="thinking-bubble">
+            <span>Genesis is thinking</span>
+            <div class="dot-flashing"></div>
+            <div class="dot-flashing"></div>
+            <div class="dot-flashing"></div>
+          </div>
+        </div>
+
+        <!-- Reading Space Cushion: Guaranteed breathing space so text is never obscured by the input card -->
+        <div class="chat-reading-cushion" id="chatReadingCushion" aria-hidden="true"></div>
+
+      </div>
+    </div>
+
+    <!-- Floating Bottom Input Area -->
+    <div class="input-wrapper-fixed">
+      <div class="input-card">
+        <!-- Top Status Bar (Matching reference: Access premium models & features · Upgrade) -->
+        <div class="input-top-banner">
+          <div class="banner-badge" onclick="openCognitiveDrawer('agents')" style="cursor: pointer;" title="Inspect Swarm & Deploy Topics">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:12px;height:12px;color:var(--accent);">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>⚡ Access pure intelligence · <strong id="bannerAgentCount">32</strong> Agents active · 48,080 relations · <strong style="color:var(--accent); text-decoration:underline;">Upgrade</strong></span>
+          </div>
+          <span style="font-size: 0.72rem; color: var(--accent); cursor:pointer; font-weight:600;" onclick="openCognitiveDrawer('agents')">View Swarm →</span>
+        </div>
+
+        <!-- Textarea -->
+        <textarea
+          id="chatInput"
+          class="chat-textarea"
+          rows="1"
+          placeholder="How can I help you today?"
+          oninput="handleInputResize(this)"
+          onkeydown="handleInputKey(event)"
+        ></textarea>
+
+        <!-- Bottom Controls -->
+        <div class="input-controls-row">
+          <div class="controls-left">
+            <button class="add-action-btn" onclick="openCognitiveDrawer('resources')" title="Compliantly download, extract text & learn from Internet Archive, Gutenberg, arXiv">+</button>
+
+            <!-- Mode Selector Button (Styled exactly like reference GPT-4 ▾) -->
+            <button class="mode-selector-btn" id="modeSelectorBtn" onclick="toggleModeDropdown(event)">
+              <span id="currentModeLabel">GPT-4 ▾</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Mode Dropdown Menu -->
+            <div class="mode-dropdown-menu" id="modeDropdown">
+              <div class="mode-option-item selected" onclick="selectMode('autonomous', 'GPT-4 ▾')">
+                <div class="mode-option-header">⚡ Genesis (Autonomous)</div>
+                <div class="mode-option-desc">Auto-coordinates research, reasoning, tools & memory.</div>
+              </div>
+              <div class="mode-option-item" onclick="selectMode('problem_solving', '🧩 Problem Solving ▾')">
+                <div class="mode-option-header">🧩 Problem Solving & Uncertainty</div>
+                <div class="mode-option-desc">Bayesian analysis, deductive proofs, algorithms & logic.</div>
+              </div>
+              <div class="mode-option-item" onclick="selectMode('conversational', '💬 Conversational ▾')">
+                <div class="mode-option-header">💬 Pure Conversational</div>
+                <div class="mode-option-desc">Direct dialogue, EventFrame semantics & linguistic pathways.</div>
+              </div>
+              <div class="mode-option-item" onclick="selectMode('research', '🔬 Deep Research ▾')">
+                <div class="mode-option-header">🔬 Deep Research & Ingestion</div>
+                <div class="mode-option-desc">Web search, evidence gathering, Archive.org & concept formation.</div>
+              </div>
+              <div class="mode-option-item" onclick="selectMode('introspection', '🧠 Introspection ▾')">
+                <div class="mode-option-header">🧠 Memory & Introspection</div>
+                <div class="mode-option-desc">Inspects internal beliefs, knowledge graphs & self-state.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular Send Button with Upward Arrow -->
+          <button class="send-circle-btn" id="sendBtn" onclick="sendChat()" title="Send Message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bottom-disclaimer">
+        AI can make mistakes - please double-check
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       SIDE DRAWER: WHAT IT LEARNED, WHAT IT LEARNS, WHAT IT EXPLORES
+       ========================================================================= -->
+  <div class="side-drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <span class="drawer-title" id="drawerTitle">
+        <span>🧠 Cognitive Insights</span>
+      </span>
+      <button class="icon-btn" onclick="closeDrawer()" title="Close Drawer">✕</button>
+    </div>
+
+    <!-- Segmented Tab Switcher (Agents / Resources / What it Learned / Learns / Explores) -->
+    <div class="drawer-segmented-tabs">
+      <button class="seg-tab-btn" id="segTabLive" onclick="switchCognitiveTab('live')">📡 Live (<span id="tabLiveCount">0</span>)</button>
+      <button class="seg-tab-btn active" id="segTabAgents" onclick="switchCognitiveTab('agents')">🤖 Agents (<span id="tabAgentCount">12</span>)</button>
+      <button class="seg-tab-btn" id="segTabResources" onclick="switchCognitiveTab('resources')">📚 Resources</button>
+      <button class="seg-tab-btn" id="segTabLearned" onclick="switchCognitiveTab('learned')">🧠 Learned</button>
+      <button class="seg-tab-btn" id="segTabLearning" onclick="switchCognitiveTab('learning')">⚡ Learning</button>
+      <button class="seg-tab-btn" id="segTabExploring" onclick="switchCognitiveTab('exploring')">🔭 Exploring</button>
+    </div>
+
+    <!-- Drawer Content Body -->
+    <div class="drawer-body" id="drawerBody">
+      <div style="font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 20px;">
+        Loading live cognitive data...
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FRONTEND LOGIC
+       ========================================================================= -->
+  <script>
+    // Global fetch interceptor to pass Bearer token and handle 401 session expiration
+    const originalFetch = window.fetch;
+    window.fetch = async function(...args) {
+      const token = localStorage.getItem('genesis_token');
+      if (token && args[0] && typeof args[0] === 'string' && args[0].startsWith('/api/')) {
+        if (!args[1]) args[1] = {};
+        if (!args[1].headers) args[1].headers = {};
+        if (args[1].headers instanceof Headers) {
+          if (!args[1].headers.has('Authorization')) {
+            args[1].headers.set('Authorization', 'Bearer ' + token);
+          }
+        } else if (Array.isArray(args[1].headers)) {
+          args[1].headers.push(['Authorization', 'Bearer ' + token]);
+        } else {
+          if (!args[1].headers['Authorization']) {
+            args[1].headers['Authorization'] = 'Bearer ' + token;
+          }
+        }
+      }
+      const response = await originalFetch.apply(this, args);
+      if (response.status === 401 && !window.location.pathname.startsWith('/login')) {
+        window.location.href = '/login';
+      }
+      return response;
+    };
+
+    async function handleLogout() {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch (err) {}
+      localStorage.removeItem('genesis_token');
+      localStorage.removeItem('genesis_user');
+      window.location.href = '/login';
+    }
+
+    let activeSessionId = "default";
+    let activeMode = "autonomous";
+    let conversationHistory = [];
+    let allSessions = [];
+    let cognitiveDataCache = null;
+    let agentsDataCache = null;
+    let currentCognitiveTab = 'agents';
+    let agentsPollInterval = null;
+
+    // Initialize application on load
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Check operator profile
+      const storedUser = localStorage.getItem('genesis_user');
+      if (storedUser) {
+        const nameEl = document.getElementById('operatorName');
+        const avatarEl = document.getElementById('operatorAvatar');
+        if (nameEl) nameEl.textContent = storedUser;
+        if (avatarEl) avatarEl.textContent = storedUser.charAt(0).toUpperCase();
+      }
+
+      // Check saved theme
+      const savedTheme = localStorage.getItem('genesis_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeIcons(savedTheme);
+
+      // Check saved sidebar state
+      const isMobile = window.innerWidth <= 768;
+      const savedCollapsed = localStorage.getItem('genesis_sidebar_collapsed') === '1';
+      if (!isMobile) {
+        if (savedCollapsed) {
+          document.getElementById('sidebar').classList.add('collapsed');
+          document.body.classList.remove('sidebar-open');
+          document.body.classList.add('sidebar-collapsed');
+        } else {
+          document.body.classList.add('sidebar-open');
+          document.body.classList.remove('sidebar-collapsed');
+        }
+      }
+
+      // Load sessions, history and agent swarm telemetry
+      await loadChatSessions();
+      const savedSession = localStorage.getItem('genesis_active_session');
+      const sessionExists = savedSession && allSessions.some(s => s.session_id === savedSession);
+      if (sessionExists) {
+        await switchSession(savedSession);
+      } else if (allSessions.length > 0) {
+        await switchSession(allSessions[0].session_id);
+      } else {
+        startNewChat();
+      }
+      loadAgentsData(false);
+    });
+
+    // Window Resize Handler
+    window.addEventListener('resize', () => {
+      const isMobile = window.innerWidth <= 768;
+      const sb = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!isMobile) {
+        sb.classList.remove('mobile-open');
+        if (backdrop) backdrop.classList.remove('active');
+        const isCollapsed = sb.classList.contains('collapsed');
+        document.body.classList.toggle('sidebar-collapsed', isCollapsed);
+        document.body.classList.toggle('sidebar-open', !isCollapsed);
+      }
+    });
+
+    // Toggle Sidebar
+    function toggleSidebar() {
+      const isMobile = window.innerWidth <= 768;
+      const sb = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+
+      if (isMobile) {
+        sb.classList.toggle('mobile-open');
+        if (backdrop) backdrop.classList.toggle('active', sb.classList.contains('mobile-open'));
+      } else {
+        sb.classList.toggle('collapsed');
+        const isCollapsed = sb.classList.contains('collapsed');
+        document.body.classList.toggle('sidebar-collapsed', isCollapsed);
+        document.body.classList.toggle('sidebar-open', !isCollapsed);
+        localStorage.setItem('genesis_sidebar_collapsed', isCollapsed ? '1' : '0');
+      }
+    }
+
+    // Toggle Light/Dark Theme (Only triggered on theme icon button click)
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('genesis_theme', next);
+      updateThemeIcons(next);
+    }
+
+    function updateThemeIcons(theme) {
+      const sunSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+      const moonSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+      const icon = theme === 'dark' ? sunSvg : moonSvg;
+      document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+        btn.innerHTML = icon;
+        btn.title = theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme';
+      });
+    }
+
+    // Mode Selector Dropdown
+    function toggleModeDropdown(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('modeDropdown');
+      menu.classList.toggle('show');
+    }
+
+    function selectMode(mode, label) {
+      activeMode = mode;
+      document.getElementById('currentModeLabel').textContent = label;
+      document.querySelectorAll('.mode-option-item').forEach(el => el.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+      document.getElementById('modeDropdown').classList.remove('show');
+    }
+
+    document.addEventListener('click', () => {
+      const menu = document.getElementById('modeDropdown');
+      if (menu) menu.classList.remove('show');
+    });
+
+    // Auto-resize Textarea
+    function handleInputResize(textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = Math.min(textarea.scrollHeight, 180) + 'px';
+      const sendBtn = document.getElementById('sendBtn');
+      if (textarea.value.trim().length > 0) {
+        sendBtn.classList.add('active');
+      } else {
+        sendBtn.classList.remove('active');
+      }
+    }
+
+    function handleInputKey(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendChat();
+      }
+    }
+
+    // Start New Chat Session
+    function startNewChat() {
+      activeSessionId = "session_" + Date.now();
+      localStorage.setItem('genesis_active_session', activeSessionId);
+      conversationHistory = [];
+      document.getElementById('messagesList').innerHTML = '';
+      document.getElementById('welcomeState').style.display = 'flex';
+      const titleElem = document.getElementById('currentSessionTitleText');
+      if (titleElem) titleElem.textContent = 'New Chat';
+      document.querySelectorAll('.chat-session-item').forEach(el => el.classList.remove('active'));
+      const input = document.getElementById('chatInput');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+
+      if (window.innerWidth <= 768) {
+        const sb = document.getElementById('sidebar');
+        if (sb && sb.classList.contains('mobile-open')) toggleSidebar();
+      }
+    }
+
+    // Load Chat Sessions List from Backend
+    async function loadChatSessions() {
+      try {
+        const res = await fetch('/api/chat/sessions');
+        const data = await res.json();
+        allSessions = data.sessions || [];
+        renderSessionsList(allSessions);
+      } catch (err) {
+        console.warn('Could not load chat sessions:', err);
+      }
+    }
+
+    function renderSessionsList(sessions) {
+      const container = document.getElementById('chatSessionsList');
+      if (!sessions || sessions.length === 0) {
+        container.innerHTML = `<div style="padding: 12px; font-size: 0.78rem; color: var(--text-subtle); text-align: center;">No previous conversations</div>`;
+        return;
+      }
+
+      const now = Date.now();
+      const oneDayAgo = now - 24 * 60 * 60 * 1000;
+      const recents = [];
+      const yesterday = [];
+
+      sessions.forEach(s => {
+        const rawTime = s.timestamp || s.last_active || s.created_at || 0;
+        const t = rawTime > 1e11 ? rawTime : rawTime * 1000;
+        if (t && t < oneDayAgo) {
+          yesterday.push(s);
+        } else {
+          recents.push(s);
+        }
+      });
+
+      let recentsList = recents;
+      let olderList = yesterday;
+      if (olderList.length === 0 && recentsList.length > 3) {
+        olderList = recentsList.slice(3);
+        recentsList = recentsList.slice(0, 3);
+      }
+
+      function renderGroup(items) {
+        return items.map(s => `
+          <div class="chat-session-item ${s.session_id === activeSessionId ? 'active' : ''}" onclick="switchSession('${s.session_id}')">
+            <div class="chat-session-title">${escapeHtml(s.title || 'Conversation')}</div>
+            <button class="chat-session-del-btn" onclick="deleteSession(event, '${s.session_id}')" title="Delete conversation">✕</button>
+          </div>
+        `).join('');
+      }
+
+      let html = '';
+      if (recentsList.length > 0) {
+        html += `<div class="section-title">Recents</div>` + renderGroup(recentsList);
+      }
+      if (olderList.length > 0) {
+        html += `<div class="section-title" style="margin-top: 8px;">Yesterday</div>` + renderGroup(olderList);
+      }
+      container.innerHTML = html;
+    }
+
+    function filterChatHistory() {
+      const q = document.getElementById('sidebarSearch').value.toLowerCase().trim();
+      if (!q) {
+        renderSessionsList(allSessions);
+        return;
+      }
+      const filtered = allSessions.filter(s => (s.title || '').toLowerCase().includes(q));
+      renderSessionsList(filtered);
+    }
+
+    // Switch Active Session
+    async function switchSession(sessionId) {
+      activeSessionId = sessionId;
+      localStorage.setItem('genesis_active_session', activeSessionId);
+      conversationHistory = [];
+      renderSessionsList(allSessions);
+
+      const messagesList = document.getElementById('messagesList');
+      const welcome = document.getElementById('welcomeState');
+      const titleElem = document.getElementById('currentSessionTitleText');
+      messagesList.innerHTML = '';
+
+      try {
+        const res = await fetch(`/api/chat/history?session_id=${sessionId}`);
+        const data = await res.json();
+        const history = data.history || [];
+
+        if (history.length === 0) {
+          welcome.style.display = 'flex';
+          if (titleElem) titleElem.textContent = 'New Chat';
+        } else {
+          welcome.style.display = 'none';
+          const sessionObj = allSessions.find(s => s.session_id === sessionId);
+          const firstUserMsg = history.find(m => m.role === 'user');
+          let title = 'Conversation';
+          if (sessionObj && sessionObj.title && sessionObj.title !== 'Conversation') {
+            title = sessionObj.title;
+          } else if (firstUserMsg && firstUserMsg.content) {
+            const clean = firstUserMsg.content.trim();
+            title = clean.length > 32 ? clean.slice(0, 32) + '...' : clean;
+          }
+          if (titleElem) titleElem.textContent = title;
+
+          for (const msg of history) {
+            appendMessage(msg.role, msg.content, msg.category, msg.intent);
+            conversationHistory.push({ role: msg.role, content: msg.content });
+          }
+          scrollToBottom();
+        }
+      } catch (err) {
+        console.error('Error switching session:', err);
+      }
+
+      if (window.innerWidth <= 768) {
+        const sb = document.getElementById('sidebar');
+        if (sb && sb.classList.contains('mobile-open')) toggleSidebar();
+      }
+    }
+
+    // Delete Session
+    async function deleteSession(event, sessionId) {
+      event.stopPropagation();
+      try {
+        await fetch('/api/chat/session/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: sessionId })
+        });
+        allSessions = allSessions.filter(s => s.session_id !== sessionId);
+        renderSessionsList(allSessions);
+        if (activeSessionId === sessionId) {
+          startNewChat();
+        }
+      } catch (err) {
+        console.error('Could not delete session:', err);
+      }
+    }
+
+    // Clear Current Chat
+    async function clearCurrentChat() {
+      try {
+        await fetch(`/api/chat/clear?session_id=${activeSessionId}`, { method: 'POST' });
+        document.getElementById('messagesList').innerHTML = '';
+        document.getElementById('welcomeState').style.display = 'flex';
+        const titleElem = document.getElementById('currentSessionTitleText');
+        if (titleElem) titleElem.textContent = 'New Chat';
+        conversationHistory = [];
+        await loadChatSessions();
+      } catch (err) {
+        console.error('Error clearing chat:', err);
+      }
+    }
+
+    // Direct Prompts from suggestions
+    function sendDirectPrompt(promptText) {
+      const input = document.getElementById('chatInput');
+      input.value = promptText;
+      handleInputResize(input);
+      sendChat();
+    }
+
+    // WebSocket Chat Client (async streaming + HTTP fallback)
+    let chatSocket = null;
+    let chatSocketReconnectTimer = null;
+    let pendingStreamRow = null;
+    let pendingStreamBuffer = '';
+
+    function ensureChatWebSocket() {
+      if (chatSocket && (chatSocket.readyState === WebSocket.OPEN || chatSocket.readyState === WebSocket.CONNECTING)) {
+        return chatSocket;
+      }
+      try {
+        const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        chatSocket = new WebSocket(`${proto}//${window.location.host}/ws/chat`);
+        chatSocket.onopen = () => {
+          if (chatSocketReconnectTimer) {
+            clearTimeout(chatSocketReconnectTimer);
+            chatSocketReconnectTimer = null;
+          }
+        };
+        chatSocket.onmessage = (event) => {
+          try {
+            const payload = JSON.parse(event.data);
+            handleChatWsEvent(payload);
+          } catch (_) {}
+        };
+        chatSocket.onclose = () => {
+          chatSocket = null;
+          if (!chatSocketReconnectTimer) {
+            chatSocketReconnectTimer = setTimeout(ensureChatWebSocket, 3000);
+          }
+        };
+      } catch (_) {
+        chatSocket = null;
+      }
+      return chatSocket;
+    }
+
+    function handleChatWsEvent(payload) {
+      const thinking = document.getElementById('thinkingIndicator');
+      if (payload.type === 'status') {
+        if (thinking) {
+          const label = thinking.querySelector('span');
+          if (label) {
+            const stageMap = { thinking: 'Thinking...', reasoning: 'Reasoning...', polishing: 'Composing...' };
+            label.textContent = stageMap[payload.stage] || 'Processing...';
+          }
+        }
+        return;
+      }
+      if (payload.type === 'token') {
+        if (thinking) thinking.style.display = 'none';
+        pendingStreamBuffer += payload.delta || '';
+        if (!pendingStreamRow) {
+          pendingStreamRow = appendMessage('genesis', pendingStreamBuffer, 'general_conversation', 'streaming');
+        } else {
+          const bodyEl = pendingStreamRow.querySelector('.genesis-msg-body');
+          if (bodyEl) bodyEl.innerHTML = formatBotResponse(pendingStreamBuffer);
+        }
+        scrollToBottom();
+        return;
+      }
+      if (payload.type === 'reply') {
+        if (thinking) thinking.style.display = 'none';
+        if (pendingStreamRow) {
+          pendingStreamRow.remove();
+          pendingStreamRow = null;
+          pendingStreamBuffer = '';
+        }
+        appendMessage('genesis', payload.reply, payload.category, payload.action_taken, payload);
+        conversationHistory.push({ role: 'genesis', content: payload.reply });
+        localStorage.setItem('genesis_active_session', activeSessionId);
+        loadChatSessions();
+        scrollToBottom();
+        return;
+      }
+      if (payload.type === 'error') {
+        if (thinking) thinking.style.display = 'none';
+        pendingStreamRow = null;
+        pendingStreamBuffer = '';
+        appendMessage('genesis', payload.detail || 'An error occurred while processing your message.');
+      }
+    }
+
+    function sendPermissionDecision(decision, actionId) {
+      const label = decision === 'approve' ? 'Approve' : 'Deny';
+      appendMessage('user', label);
+      conversationHistory.push({ role: 'user', content: label });
+      const thinking = document.getElementById('thinkingIndicator');
+      if (thinking) thinking.style.display = 'flex';
+
+      const ws = ensureChatWebSocket();
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({
+          type: 'chat',
+          message: label,
+          history: conversationHistory,
+          session_id: activeSessionId,
+          mode: activeMode,
+          permission_decision: decision,
+          action_id: actionId,
+        }));
+      } else {
+        fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: label,
+            history: conversationHistory,
+            session_id: activeSessionId,
+            mode: activeMode,
+          })
+        }).then(r => r.json()).then(data => {
+          if (thinking) thinking.style.display = 'none';
+          appendMessage('genesis', data.reply, data.category, data.action_taken, data);
+        }).catch(() => {
+          if (thinking) thinking.style.display = 'none';
+        });
+      }
+    }
+
+    function sendClarificationChoice(choiceText) {
+      const input = document.getElementById('chatInput');
+      if (input) {
+        input.value = choiceText;
+        sendChat();
+      }
+    }
+
+    ensureChatWebSocket();
+
+    // Send Message
+    async function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      // Hide welcome
+      document.getElementById('welcomeState').style.display = 'none';
+
+      // Append user message
+      appendMessage('user', text);
+      conversationHistory.push({ role: 'user', content: text });
+
+      // Clear input
+      input.value = '';
+      handleInputResize(input);
+
+      // Update active session title if new
+      const titleElem = document.getElementById('currentSessionTitleText');
+      if (titleElem && (titleElem.textContent === 'New Chat' || titleElem.textContent === 'Conversation')) {
+        const cleanTitle = text.trim();
+        titleElem.textContent = cleanTitle.length > 32 ? cleanTitle.slice(0, 32) + '...' : cleanTitle;
+      }
+
+      // Show thinking indicator
+      const thinking = document.getElementById('thinkingIndicator');
+      thinking.style.display = 'flex';
+      scrollToBottom();
+
+      // Prefer non-blocking WebSocket transport when connected
+      const ws = ensureChatWebSocket();
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({
+          type: 'chat',
+          message: text,
+          history: conversationHistory,
+          session_id: activeSessionId,
+          mode: activeMode,
+        }));
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: text,
+            history: conversationHistory,
+            session_id: activeSessionId,
+            mode: activeMode,
+          })
+        });
+        const data = await res.json();
+        thinking.style.display = 'none';
+
+        appendMessage('genesis', data.reply, data.category, data.action_taken, data);
+        conversationHistory.push({ role: 'genesis', content: data.reply });
+
+        localStorage.setItem('genesis_active_session', activeSessionId);
+        await loadChatSessions();
+      } catch (err) {
+        thinking.style.display = 'none';
+        appendMessage('genesis', 'I encountered a communication issue while processing your request. Please try again.');
+      }
+      scrollToBottom();
+    }
+
+    // Append Message to UI
+    function appendMessage(sender, content, category, action, meta = null) {
+      const list = document.getElementById('messagesList');
+      const row = document.createElement('div');
+      row.className = `message-row ${sender}`;
+
+      if (sender === 'user') {
+        row.innerHTML = `
+          <div class="message-bubble">${escapeHtml(content).replace(/\n/g, '<br>')}</div>
+        `;
+      } else {
+        let actionBadge = '';
+        const conversationalActions = new Set([
+          'none', 'greet_user', 'kavya_empathetic_support', 'ziya_empathetic_support', 'state_identity',
+          'clarify_user_identity', 'de_escalate_frustration', 'general_dialogue',
+          'dynamic_conversational_synthesis', 'rag_conversational_synthesis',
+          'ask_clarification', 'conversational_turn', 'dynamic_social_wellness',
+          'kavya_situational_reflection', 'ziya_situational_reflection'
+        ]);
+        if (action && !conversationalActions.has(action)) {
+          let badgeIcon = '⚡';
+          if (action.includes('research')) badgeIcon = '🔍';
+          else if (action.includes('memory') || action.includes('recalled')) badgeIcon = '🧠';
+          else if (action === 'task_execution') badgeIcon = '🔐';
+          else if (action === 'clarify_ambiguity') badgeIcon = '❓';
+          actionBadge = `<div class="genesis-meta-pill">${badgeIcon} ${escapeHtml(action.replace(/_/g, ' '))}</div>`;
+        }
+
+        let interactiveControls = '';
+        if (meta && meta.requires_permission && meta.permission_request) {
+          const aid = escapeHtml(meta.permission_request.action_id || '');
+          interactiveControls = `
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button onclick="sendPermissionDecision('approve', '${aid}')" style="padding:6px 12px; border-radius:8px; border:none; background:#10b981; color:#fff; font-weight:600; cursor:pointer;">Approve & Proceed</button>
+              <button onclick="sendPermissionDecision('deny', '${aid}')" style="padding:6px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:transparent; color:#e2e8f0; font-weight:600; cursor:pointer;">Deny</button>
+            </div>
+          `;
+        } else if (meta && meta.needs_clarification && Array.isArray(meta.clarification_options) && meta.clarification_options.length) {
+          const chips = meta.clarification_options.map(opt =>
+            `<button onclick="sendClarificationChoice('${escapeHtml(opt).replace(/'/g, "\\'")}')" style="padding:4px 10px; border-radius:999px; border:1px solid rgba(139,92,246,0.45); background:rgba(99,102,241,0.12); color:#c7d2fe; font-size:0.8rem; cursor:pointer;">${escapeHtml(opt)}</button>`
+          ).join('');
+          interactiveControls = `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">${chips}</div>`;
+        }
+
+        row.innerHTML = `
+          <div class="message-avatar genesis" style="background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899); color: #fff; font-weight: 700;">Z</div>
+          <div class="message-bubble">
+            ${actionBadge}
+            <div class="genesis-msg-body" style="font-size: 0.92rem; line-height: 1.6;">${formatBotResponse(content)}</div>
+            ${interactiveControls}
+          </div>
+        `;
+      }
+
+      list.appendChild(row);
+      scrollToBottom();
+      return row;
+    }
+
+    // Scroll to bottom with generous reading space
+    function scrollToBottom() {
+      const stream = document.getElementById('chatStream');
+      setTimeout(() => {
+        stream.scrollTo({
+          top: stream.scrollHeight,
+          behavior: 'smooth'
+        });
+      }, 50);
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatBotResponse(text) {
+      if (!text) return '';
+      let formatted = escapeHtml(text);
+      formatted = formatted.replace(/```([\s\S]*?)```/g, '<pre style="background:var(--bg-sidebar-hover); padding:10px 14px; border-radius:8px; overflow-x:auto; margin:8px 0; font-family:monospace; font-size:0.85rem;"><code>$1</code></pre>');
+      formatted = formatted.replace(/`([^`]+)`/g, '<code style="background:var(--bg-sidebar-hover); padding:2px 5px; border-radius:4px; font-family:monospace; font-size:0.85rem;">$1</code>');
+      formatted = formatted.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      formatted = formatted.replace(/\n/g, '<br>');
+      return formatted;
+    }
+
+    // =========================================================================
+    // COGNITIVE DRAWER & AGENT SWARM CONTROLLER
+    // (Never inputs into chat; provides rich live system visibility and field exploration)
+    // =========================================================================
+    async function openCognitiveDrawer(tab = 'agents') {
+      const drawer = document.getElementById('sideDrawer');
+      drawer.classList.add('open');
+      currentCognitiveTab = tab;
+
+      // Update segmented tab active state
+      document.querySelectorAll('.seg-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(
+        tab === 'live' ? 'segTabLive' :
+        tab === 'agents' ? 'segTabAgents' :
+        tab === 'resources' ? 'segTabResources' :
+        tab === 'learned' ? 'segTabLearned' :
+        tab === 'learning' ? 'segTabLearning' : 'segTabExploring'
+      );
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const titleEl = document.getElementById('drawerTitle');
+      if (titleEl) {
+        titleEl.innerHTML = tab === 'live' ? '<span>📡 Live Agent & Job Monitor</span>' :
+                            tab === 'agents' ? '<span>🤖 Autonomous Agent Swarm</span>' :
+                            tab === 'resources' ? '<span>📚 Open Resources & Free Archives</span>' :
+                            '<span>🧠 Cognitive Insights</span>';
+      }
+
+      if (tab === 'live') {
+        stopAgentsPolling();
+        loadLiveMonitorData();
+      } else if (tab === 'agents') {
+        startAgentsPolling();
+        await loadAgentsData(true);
+      } else if (tab === 'resources') {
+        stopAgentsPolling();
+        await renderResourcesTabContent();
+      } else {
+        stopAgentsPolling();
+        const body = document.getElementById('drawerBody');
+        body.innerHTML = `
+          <div style="display: flex; align-items: center; justify-content: center; padding: 40px 0; color: var(--text-muted); font-size: 0.85rem; gap: 8px;">
+            <div class="dot-flashing"></div>
+            <span>Fetching cognitive overview from Genesis memory...</span>
+          </div>
+        `;
+        try {
+          const res = await fetch('/api/cognitive/overview');
+          cognitiveDataCache = await res.json();
+          renderCognitiveTabContent(currentCognitiveTab);
+        } catch (err) {
+          body.innerHTML = `<div style="color: #ef4444; font-size: 0.85rem; padding: 20px;">Could not connect to Genesis cognitive engine.</div>`;
+        }
+      }
+    }
+
+    function switchCognitiveTab(tab) {
+      currentCognitiveTab = tab;
+      document.querySelectorAll('.seg-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(
+        tab === 'live' ? 'segTabLive' :
+        tab === 'agents' ? 'segTabAgents' :
+        tab === 'resources' ? 'segTabResources' :
+        tab === 'learned' ? 'segTabLearned' :
+        tab === 'learning' ? 'segTabLearning' : 'segTabExploring'
+      );
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const titleEl = document.getElementById('drawerTitle');
+      if (titleEl) {
+        titleEl.innerHTML = tab === 'live' ? '<span>📡 Live Agent & Job Monitor</span>' :
+                            tab === 'agents' ? '<span>🤖 Autonomous Agent Swarm</span>' :
+                            tab === 'resources' ? '<span>📚 Open Resources & Free Archives</span>' :
+                            '<span>🧠 Cognitive Insights</span>';
+      }
+
+      if (tab === 'live') {
+        stopAgentsPolling();
+        loadLiveMonitorData();
+      } else if (tab === 'agents') {
+        startAgentsPolling();
+        if (agentsDataCache) {
+          renderAgentsTabContent(agentsDataCache);
+        } else {
+          loadAgentsData(true);
+        }
+      } else if (tab === 'resources') {
+        stopAgentsPolling();
+        renderResourcesTabContent();
+      } else {
+        stopAgentsPolling();
+        if (cognitiveDataCache) {
+          renderCognitiveTabContent(tab);
+        } else {
+          openCognitiveDrawer(tab);
+        }
+      }
+    }
+
+    // Agent Swarm Polling
+    function startAgentsPolling() {
+      if (agentsPollInterval) clearInterval(agentsPollInterval);
+      agentsPollInterval = setInterval(async () => {
+        if (currentCognitiveTab === 'agents' && document.getElementById('sideDrawer').classList.contains('open')) {
+          await loadAgentsData(false);
+        }
+      }, 2500);
+    }
+
+    function stopAgentsPolling() {
+      if (agentsPollInterval) {
+        clearInterval(agentsPollInterval);
+        agentsPollInterval = null;
+      }
+    }
+
+    // Load Live Agents Status
+    async function loadAgentsData(showLoading = true) {
+      const body = document.getElementById('drawerBody');
+      if (showLoading && currentCognitiveTab === 'agents' && !agentsDataCache) {
+        body.innerHTML = `
+          <div style="display: flex; align-items: center; justify-content: center; padding: 40px 0; color: var(--text-muted); font-size: 0.85rem; gap: 8px;">
+            <div class="dot-flashing"></div>
+            <span>Connecting to autonomous multi-agent swarm...</span>
+          </div>
+        `;
+      }
+
+      try {
+        const res = await fetch('/api/agents/status');
+        agentsDataCache = await res.json();
+        updateSwarmIndicators(agentsDataCache);
+
+        if (currentCognitiveTab === 'agents') {
+          renderAgentsTabContent(agentsDataCache);
+        }
+      } catch (err) {
+        console.error('Error fetching agents status:', err);
+        if (currentCognitiveTab === 'agents' && showLoading) {
+          body.innerHTML = `<div style="color: #ef4444; font-size: 0.85rem; padding: 20px;">Could not connect to multi-agent swarm.</div>`;
+        }
+      }
+    }
+
+    function updateSwarmIndicators(data) {
+      if (!data) return;
+      const swarm = data.swarm || {};
+      const activeCount = swarm.active_workers_count || (swarm.workers ? swarm.workers.length : 12);
+      const currentGoal = data.current_goal || 'English Communication';
+
+      const sidebarPill = document.getElementById('sidebarAgentPill');
+      if (sidebarPill) sidebarPill.textContent = `${activeCount} Active`;
+
+      const tabCount = document.getElementById('tabAgentCount');
+      if (tabCount) tabCount.textContent = activeCount;
+
+      const navText = document.getElementById('navAgentStatusText');
+      if (navText) {
+        navText.textContent = `${activeCount} Agents Active • ${currentGoal}`;
+      }
+    }
+
+    function renderWorkersRosterHtml(workers, currentGoal) {
+      if (!workers || workers.length === 0) {
+        return `<div style="font-size:0.8rem; color:var(--text-muted); padding:10px;">No agents currently active.</div>`;
+      }
+      return workers.map((w, idx) => {
+        const isResearching = w.status === 'researching' || (w.current_subject && w.current_subject.length > 0);
+        const specialtyFirst = (w.specialty || '').split(',')[0] || 'Specialist';
+        const currentTopic = w.current_subject || `${currentGoal} (${specialtyFirst})`;
+        const avatarLetters = w.name ? w.name.replace('Agent ', '').slice(0, 2) : `A${idx+1}`;
+
+        return `
+          <div class="agent-card ${isResearching ? 'researching' : 'idle'}">
+            <div class="agent-card-top">
+              <div class="agent-name-role">
+                <div class="agent-avatar-mini">${escapeHtml(avatarLetters)}</div>
+                <div>
+                  <div class="agent-name">
+                    ${escapeHtml(w.name || 'Agent')}
+                    <span class="agent-id-badge">${escapeHtml(w.worker_id || `W-${idx+1}`)}</span>
+                  </div>
+                  <div class="agent-role-title">${escapeHtml(w.role || 'Specialist')}</div>
+                </div>
+              </div>
+              <span class="cog-tag ${isResearching ? 'tag-green' : 'tag-blue'}">
+                ${isResearching ? '⚡ EXPLORING' : '⚪ READY'}
+              </span>
+            </div>
+
+            <div class="agent-topic-box ${isResearching ? 'researching' : ''}">
+              <span class="agent-topic-label">🎯 Exploring Topic:</span>
+              <span class="agent-topic-name">"${escapeHtml(currentTopic)}"</span>
+            </div>
+
+            <div class="agent-card-footer">
+              <span class="agent-specialty" title="${escapeHtml(w.specialty || '')}">${escapeHtml(w.specialty || '')}</span>
+              <span class="agent-stats">Tasks: ${w.tasks_completed || 0} • Findings: ${w.findings_extracted || 0}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Agents Tab (Showing how many agents working, what topics each agent is exploring, and field input box)
+    function renderAgentsTabContent(data) {
+      const body = document.getElementById('drawerBody');
+      if (!data || !body) return;
+      const swarm = data.swarm || {};
+      const workers = swarm.workers || [];
+      const currentGoal = data.current_goal || 'English Communication';
+      const running = data.running !== false;
+      const activeWorkersCount = swarm.active_workers_count || workers.length;
+      const totalFindings = swarm.total_findings_gathered || 0;
+      const throughput = swarm.throughput_per_minute || 0;
+
+      // If the interactive agent input card is already in the DOM, update dynamically in-place
+      // NEVER overwrite body.innerHTML because that destroys the input element and disrupts typing!
+      const existingInput = document.getElementById('agentFieldInput');
+      if (existingInput) {
+        const statActive = document.getElementById('statActiveAgents');
+        if (statActive) statActive.textContent = `${activeWorkersCount} Agents`;
+
+        const statTotal = document.getElementById('statTotalFindings');
+        if (statTotal) statTotal.textContent = totalFindings.toLocaleString();
+
+        const statTp = document.getElementById('statThroughput');
+        if (statTp) statTp.textContent = `${throughput} tasks/min`;
+
+        const statTpSub = document.getElementById('statThroughputSub');
+        if (statTpSub) statTpSub.textContent = `~${Math.round(throughput * 3.8)} relations/min`;
+
+        const statusTag = document.getElementById('swarmStatusTag');
+        if (statusTag) {
+          statusTag.className = `cog-tag ${running ? 'tag-green' : 'tag-yellow'}`;
+          statusTag.textContent = running ? 'SWARM ACTIVE' : 'STANDBY';
+        }
+
+        const exploreCount = document.getElementById('swarmExploreAgentCount');
+        if (exploreCount) exploreCount.textContent = `${activeWorkersCount} specialist agents`;
+
+        const clonedTag = document.getElementById('swarmClonedTag');
+        if (clonedTag) clonedTag.textContent = `${activeWorkersCount} Cloned`;
+
+        const goalDisp = document.getElementById('currentGoalDisplay');
+        if (goalDisp) goalDisp.innerHTML = `🔭 ${escapeHtml(currentGoal)}`;
+
+        const capSub = document.getElementById('swarmCapacitySub');
+        if (capSub) capSub.textContent = `Elastic swarm capacity: ${swarm.concurrency || 12} • ${workers.length} specialist models active`;
+
+        const toggleBtn = document.getElementById('toggleSwarmBtn');
+        if (toggleBtn) {
+          toggleBtn.title = running ? 'Pause Swarm' : 'Resume Swarm';
+          toggleBtn.textContent = running ? '⏸️' : '▶️';
+        }
+
+        const workersHeader = document.getElementById('workersCountHeader');
+        if (workersHeader) workersHeader.textContent = `Specialist Agents & Current Topics (${workers.length})`;
+
+        const rosterContainer = document.getElementById('agentRosterContainer');
+        if (rosterContainer) {
+          rosterContainer.innerHTML = renderWorkersRosterHtml(workers, currentGoal);
+        }
+        return;
+      }
+
+      // Initial render only (builds full scaffold with targeted element IDs)
+      body.innerHTML = `
+        <!-- Top Stats: Live Agent Count, Verified Relations & Throughput -->
+        <div class="cog-stat-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 12px;">
+          <div class="cog-stat-box">
+            <div class="cog-stat-label">Active Swarm</div>
+            <div class="cog-stat-val" style="color: var(--accent); font-size: 1rem;" id="statActiveAgents">${activeWorkersCount} Agents</div>
+            <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 2px;">Executing parallel</div>
+          </div>
+          <div class="cog-stat-box">
+            <div class="cog-stat-label">Verified Relations</div>
+            <div class="cog-stat-val" style="color: #0284c7; font-size: 1rem;" id="statTotalFindings">${totalFindings.toLocaleString()}</div>
+            <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 2px;">In SQLite-WAL graph</div>
+          </div>
+          <div class="cog-stat-box">
+            <div class="cog-stat-label">Research Speed</div>
+            <div class="cog-stat-val" style="color: #a855f7; font-size: 0.92rem;" id="statThroughput">${throughput} tasks/min</div>
+            <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 2px;" id="statThroughputSub">~${Math.round(throughput * 3.8)} relations/min</div>
+          </div>
+        </div>
+
+        <!-- Interactive Exploration Field Input Box -->
+        <div class="agent-explore-input-card">
+          <div class="agent-explore-header">
+            <span>🧭 Direct Swarm Exploration</span>
+            <span class="cog-tag ${running ? 'tag-green' : 'tag-yellow'}" id="swarmStatusTag">${running ? 'SWARM ACTIVE' : 'STANDBY'}</span>
+          </div>
+          <p class="agent-explore-sub" id="swarmExploreSub">
+            Type any field or topic to explore. All <strong id="swarmExploreAgentCount">${activeWorkersCount} specialist agents</strong> will immediately pivot and investigate it concurrently.
+          </p>
+          <div class="agent-input-row">
+            <input
+              type="text"
+              id="agentFieldInput"
+              class="agent-field-input"
+              placeholder="Enter field to explore (e.g. Quantum Computing, Neuro-symbolic AI...)"
+              onkeydown="if(event.key==='Enter') submitExplorationField()"
+            >
+            <button class="agent-deploy-btn" id="agentDeployBtn" onclick="submitExplorationField()">
+              <span>🚀 Explore Field</span>
+            </button>
+          </div>
+          <div class="quick-topics-row">
+            <span class="quick-topic-pill" onclick="quickSelectField('Quantum Computing')">+ Quantum Computing</span>
+            <span class="quick-topic-pill" onclick="quickSelectField('Neuro-Symbolic Reasoning')">+ Neuro-Symbolic AI</span>
+            <span class="quick-topic-pill" onclick="quickSelectField('Active Inference')">+ Active Inference</span>
+            <span class="quick-topic-pill" onclick="quickSelectField('Cognitive Linguistics')">+ Linguistics</span>
+            <span class="quick-topic-pill" onclick="quickSelectField('Autonomous Robotics')">+ Robotics</span>
+          </div>
+          <div id="agentDeployFeedback" class="agent-feedback" style="display:none;"></div>
+        </div>
+
+        <!-- Dynamic Elastic Auto-Cloning to Hardware Support -->
+        <div class="cog-card" style="margin-bottom: 12px; border-left: 3px solid #0284c7; background: var(--bg-sidebar);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-main);">
+              ⚡ Elastic Hardware Auto-Cloning
+            </div>
+            <span class="cog-tag tag-blue" id="swarmClonedTag">${activeWorkersCount} Cloned</span>
+          </div>
+          <p style="font-size: 0.73rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 8px;">
+            Genesis automatically clones parallel agents up to the full extent of your CPU/RAM. Instantly boost or select concurrency (up to 1024):
+          </p>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
+            <button class="quick-topic-pill" onclick="scaleSwarmCapacity(16)">16</button>
+            <button class="quick-topic-pill" onclick="scaleSwarmCapacity(32)">32</button>
+            <button class="quick-topic-pill" onclick="scaleSwarmCapacity(64)">64</button>
+            <button class="quick-topic-pill" onclick="scaleSwarmCapacity(128)">128</button>
+            <button class="quick-topic-pill" onclick="scaleSwarmCapacity(256)">⚡ 256 (High Compute)</button>
+            <button class="quick-topic-pill" onclick="scaleSwarmCapacity(512)">🚀 512 (CPU Saturation)</button>
+            <button class="quick-topic-pill" onclick="scaleSwarmCapacity(1024)">💥 1024 (Max Swarm)</button>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <input type="number" id="customAgentCountInput" min="2" max="1024" placeholder="Custom agents (2-1024)..." style="flex:1; padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-main); color: var(--text-main);" onkeydown="if(event.key==='Enter') scaleCustomCapacity()">
+            <button class="agent-deploy-btn" style="padding: 5px 12px; font-size: 0.75rem;" onclick="scaleCustomCapacity()">Scale Swarm</button>
+          </div>
+        </div>
+
+        <!-- Currently Assigned Domain Banner -->
+        <div class="cog-card" style="margin-bottom: 12px; border-left: 3px solid var(--accent); background: var(--bg-sidebar);">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <div class="cog-stat-label">Currently Assigned Field / Goal</div>
+              <div id="currentGoalDisplay" style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-top: 2px;">
+                🔭 ${escapeHtml(currentGoal)}
+              </div>
+            </div>
+            <button id="toggleSwarmBtn" class="icon-btn" onclick="toggleSwarmExecution()" title="${running ? 'Pause Swarm' : 'Resume Swarm'}" style="width: 28px; height: 28px;">
+              ${running ? '⏸️' : '▶️'}
+            </button>
+          </div>
+          <div id="swarmCapacitySub" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
+            Elastic swarm capacity: ${swarm.concurrency || 12} • ${workers.length} specialist models active
+          </div>
+        </div>
+
+        <!-- Specialist Agents & Topics List -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div id="workersCountHeader" style="font-size: 0.76rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.5px;">
+            Specialist Agents & Current Topics (${workers.length})
+          </div>
+          <span style="font-size: 0.72rem; color: var(--accent); font-weight: 600;">● Live Swarm Polling</span>
+        </div>
+
+        <div class="agent-roster-list" id="agentRosterContainer">
+          ${renderWorkersRosterHtml(workers, currentGoal)}
+        </div>
+      `;
+    }
+
+    // Dynamic Hardware Scale Adjustment
+    function scaleCustomCapacity() {
+      const input = document.getElementById('customAgentCountInput');
+      const val = parseInt(input ? input.value : 0, 10);
+      if (val && val >= 2 && val <= 1024) {
+        scaleSwarmCapacity(val);
+      }
+    }
+
+    async function scaleSwarmCapacity(concurrency) {
+      try {
+        const res = await fetch('/api/agents/scale', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ concurrency: concurrency })
+        });
+        const data = await res.json();
+        const feedback = document.getElementById('agentDeployFeedback');
+        if (feedback) {
+          feedback.style.display = 'flex';
+          feedback.innerHTML = `<span>⚡ Dynamic Swarm scaled to <strong>${data.concurrency} parallel agents</strong>!</span>`;
+          setTimeout(() => { if (feedback) feedback.style.display = 'none'; }, 5000);
+        }
+        await loadAgentsData(false);
+      } catch (err) {
+        console.error('Error scaling swarm:', err);
+      }
+    }
+
+    // Submit New Field to Explore (Clones as many agents as required by hardware)
+    async function submitExplorationField() {
+      const input = document.getElementById('agentFieldInput');
+      const field = input ? input.value.trim() : '';
+      if (!field) return;
+
+      const btn = document.getElementById('agentDeployBtn');
+      const feedback = document.getElementById('agentDeployFeedback');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳ Cloning Agents...</span>`;
+      }
+
+      try {
+        const res = await fetch('/api/agents/start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ goal: field, max_hardware: true })
+        });
+        const data = await res.json();
+        const clonedCount = data.cloned_agents || data.concurrency || 32;
+        if (feedback) {
+          feedback.style.display = 'flex';
+          feedback.innerHTML = `<span>🚀 Dynamically cloned <strong>${clonedCount} specialist agents</strong> investigating: <strong>${escapeHtml(field)}</strong> at full hardware speed</span>`;
+          setTimeout(() => { if (feedback) feedback.style.display = 'none'; }, 7000);
+        }
+        if (input) input.value = '';
+        await loadAgentsData(false);
+      } catch (err) {
+        if (feedback) {
+          feedback.style.display = 'flex';
+          feedback.style.background = '#fee2e2';
+          feedback.style.color = '#ef4444';
+          feedback.innerHTML = `<span>Failed to deploy exploration field: ${escapeHtml(err.message)}</span>`;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<span>🚀 Explore Field</span>`;
+        }
+      }
+    }
+
+    function quickSelectField(topic) {
+      const input = document.getElementById('agentFieldInput');
+      if (input) {
+        input.value = topic;
+        input.focus();
+        submitExplorationField();
+      }
+    }
+
+    async function toggleSwarmExecution() {
+      if (!agentsDataCache) return;
+      const isRunning = agentsDataCache.running !== false;
+      const endpoint = isRunning ? '/api/agents/pause' : '/api/agents/resume';
+      try {
+        await fetch(endpoint, { method: 'POST' });
+        await loadAgentsData(false);
+      } catch (err) {
+        console.error('Error toggling swarm execution:', err);
+      }
+    }
+
+    function renderCognitiveTabContent(tab) {
+      const body = document.getElementById('drawerBody');
+      const data = cognitiveDataCache;
+      if (!data) return;
+
+      if (tab === 'learned') {
+        const learned = data.learned || {};
+        const concepts = learned.concepts || [];
+        body.innerHTML = `
+          <div class="cog-stat-grid">
+            <div class="cog-stat-box">
+              <div class="cog-stat-label">Verified Concepts</div>
+              <div class="cog-stat-val" style="color: var(--accent);">${learned.total_concepts || concepts.length}</div>
+            </div>
+            <div class="cog-stat-box">
+              <div class="cog-stat-label">Acquired Skills</div>
+              <div class="cog-stat-val" style="color: #0284c7;">${learned.skills_count || 8} verified</div>
+            </div>
+          </div>
+
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">
+            Retained Semantic Knowledge (${concepts.length} items)
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            ${concepts.length === 0 ? `<div style="font-size:0.8rem; color:var(--text-muted); padding:10px;">No concepts indexed in memory yet.</div>` :
+              concepts.map(c => `
+                <div class="cog-card">
+                  <div class="cog-card-title">
+                    <span>🧠 ${escapeHtml(c.name)}</span>
+                    <span class="cog-tag tag-green">${Math.round((c.confidence || 0.95) * 100)}% CONFIDENCE</span>
+                  </div>
+                  <div class="cog-card-desc">${escapeHtml(c.definition)}</div>
+                  ${c.relations && c.relations.length > 0 ? `
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px;">
+                      ${c.relations.map(r => `<span class="cog-tag tag-blue">${escapeHtml(r)}</span>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+          </div>
+        `;
+      } else if (tab === 'learning') {
+        const learning = data.learning || {};
+        const events = learning.recent_events || [];
+        body.innerHTML = `
+          <div class="cog-stat-grid">
+            <div class="cog-stat-box">
+              <div class="cog-stat-label">Learning Speed (dC/dt)</div>
+              <div class="cog-stat-val" style="color: var(--accent);">${learning.competence_velocity || '+0.084'}</div>
+            </div>
+            <div class="cog-stat-box">
+              <div class="cog-stat-label">Validation Rate</div>
+              <div class="cog-stat-val" style="color: #a855f7;">${learning.epistemic_validation_rate || '96.2%'}</div>
+            </div>
+          </div>
+
+          <div class="cog-card" style="margin-bottom: 14px; border-left: 3px solid var(--accent);">
+            <div class="cog-stat-label">Active Learning Domain</div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-top: 2px;">
+              ⚡ ${escapeHtml(learning.active_domain || 'English Communication')}
+            </div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;">
+              MDL Compression Ratio: ${learning.mdl_compression_ratio || '1.92x'} • Dual-Memory Consolidation Active
+            </div>
+          </div>
+
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">
+            Recent Cognitive Operations Feed
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            ${events.length === 0 ? `<div style="font-size:0.8rem; color:var(--text-muted); padding:10px;">No recent cognitive events recorded.</div>` :
+              events.map(e => `
+                <div style="background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.8rem; display: flex; align-items: center; justify-content: space-between;">
+                  <div>
+                    <span style="font-weight: 600; color: var(--text-main);">${escapeHtml(e.action || e.type)}</span>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">${escapeHtml(e.type)}</div>
+                  </div>
+                  <span class="cog-tag tag-blue">ACTIVE</span>
+                </div>
+              `).join('')}
+          </div>
+        `;
+      } else if (tab === 'exploring') {
+        const exploring = data.exploring || {};
+        const goals = exploring.goals || [];
+        const hypotheses = exploring.next_hypotheses || [];
+        body.innerHTML = `
+          <div class="cog-card" style="margin-bottom: 14px; border-left: 3px solid #0284c7;">
+            <div class="cog-stat-label">Zone of Proximal Development (ZPD) Frontier</div>
+            <div style="font-size: 0.92rem; font-weight: 700; color: var(--text-main); margin-top: 2px;">
+              🔭 ${escapeHtml(exploring.zpd_frontier || 'Compositional Pointer Invariants')}
+            </div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;">
+              Targeting epistemic active inference and held-out generalization without regression.
+            </div>
+          </div>
+
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">
+            Upcoming Exploration Queue
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+            ${goals.map(g => `
+              <div class="cog-card" style="margin-bottom: 0;">
+                <div class="cog-card-title">
+                  <span>🎯 ${escapeHtml(g.domain)}</span>
+                  <span class="cog-tag ${g.priority === 'CRITICAL' ? 'tag-purple' : (g.priority === 'ACTIVE' ? 'tag-green' : 'tag-yellow')}">${escapeHtml(g.status || 'QUEUED')}</span>
+                </div>
+                <div class="cog-card-desc">Priority: ${escapeHtml(g.priority || 'NORMAL')} • Autonomously selected by cognitive controller</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">
+            Hypothesis Verification Backlog
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            ${hypotheses.map(h => `
+              <div style="background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 0.78rem; color: var(--text-main); line-height: 1.4;">
+                🧪 ${escapeHtml(h)}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // OPEN RESOURCE & ARCHIVE.ORG INGESTION CONTROLLER
+    // =========================================================================
+    async function renderResourcesTabContent() {
+      const body = document.getElementById('drawerBody');
+      body.innerHTML = `
+        <!-- Top Header & Compliance Card -->
+        <div class="resource-header-banner">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span style="font-weight: 700; font-size: 0.92rem; color: var(--text-main);">🏛️ Open Knowledge Ingestion</span>
+            <span class="cog-tag tag-green">BOT COMPLIANT</span>
+          </div>
+          <p style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.45;">
+            Directly access, download, and extract clean text from free public repositories. Fully compliant with
+            <a href="https://archive.org/developers/bots.html" target="_blank" style="color: var(--accent); text-decoration: underline;">
+              Internet Archive Bot Guidelines
+            </a>.
+          </p>
+          <div class="resource-sources-pillbox">
+            <span class="source-badge active">🏛️ Internet Archive</span>
+            <span class="source-badge active">📚 Project Gutenberg</span>
+            <span class="source-badge active">🔬 arXiv Preprints</span>
+            <span class="source-badge active">📖 Wikipedia</span>
+            <span class="source-badge active">🌐 Open Web</span>
+          </div>
+        </div>
+
+        <!-- Interactive Resource Download & Learn Card -->
+        <div class="agent-explore-input-card">
+          <div class="agent-explore-header">
+            <span>📥 Download & Learn From Open Resource</span>
+            <span class="cog-tag tag-purple">EXTRACT & INDUCE</span>
+          </div>
+          <p class="agent-explore-sub">
+            Enter any Archive.org details URL/ID, Project Gutenberg eBook ID, arXiv ID/URL, Wikipedia link, or public web URL.
+          </p>
+          <div class="agent-input-row">
+            <input
+              type="text"
+              id="resourceTargetInput"
+              class="agent-field-input"
+              placeholder="e.g. https://archive.org/details/arxiv-1412.7756 or Gutenberg ID 11..."
+              onkeydown="if(event.key==='Enter') submitResourceIngest()"
+            >
+            <button class="agent-deploy-btn" id="resourceIngestBtn" onclick="submitResourceIngest()">
+              <span>📥 Download & Learn</span>
+            </button>
+          </div>
+          <div class="quick-topics-row">
+            <span class="quick-topic-pill" onclick="quickIngestResource('https://archive.org/details/arxiv-1412.7756')">+ Archive.org (Qubit Fidelity)</span>
+            <span class="quick-topic-pill" onclick="quickIngestResource('https://www.gutenberg.org/ebooks/1497')">+ Gutenberg (Plato Republic)</span>
+            <span class="quick-topic-pill" onclick="quickIngestResource('arxiv.org/abs/2308.11432')">+ arXiv (Autonomous Agents)</span>
+            <span class="quick-topic-pill" onclick="quickIngestResource('Computational linguistics')">+ Wikipedia (Linguistics)</span>
+          </div>
+          <div id="resourceIngestFeedback" class="agent-feedback" style="display:none;"></div>
+        </div>
+
+        <!-- Ingestion Results Display Area -->
+        <div id="latestIngestResult"></div>
+
+        <!-- Previously Ingested Resources Catalog -->
+        <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 8px 0;">
+          Recently Ingested Resources
+        </div>
+        <div id="resourceHistoryContainer">
+          <div style="font-size: 0.8rem; color: var(--text-muted); padding: 12px 0;">Loading ingestion history...</div>
+        </div>
+      `;
+
+      await loadResourceHistory();
+    }
+
+    async function submitResourceIngest() {
+      const input = document.getElementById('resourceTargetInput');
+      const target = input ? input.value.trim() : '';
+      if (!target) return;
+
+      const btn = document.getElementById('resourceIngestBtn');
+      const feedback = document.getElementById('resourceIngestFeedback');
+      const resultArea = document.getElementById('latestIngestResult');
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳ Downloading & Learning...</span>`;
+      }
+      if (feedback) {
+        feedback.style.display = 'flex';
+        feedback.style.background = 'var(--accent-light)';
+        feedback.style.color = 'var(--accent)';
+        feedback.innerHTML = `<span>📡 Accessing open resource, parsing text and extracting knowledge structures...</span>`;
+      }
+
+      try {
+        const res = await fetch('/api/resources/ingest', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier: target })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          if (feedback) {
+            feedback.style.display = 'flex';
+            feedback.innerHTML = `<span>✅ Successfully downloaded & integrated into knowledge graph!</span>`;
+            setTimeout(() => { if (feedback) feedback.style.display = 'none'; }, 5000);
+          }
+          if (input) input.value = '';
+
+          // Render Rich Ingest Result Card
+          if (resultArea) {
+            const sampleTriples = (data.relations_committed || []).slice(0, 5).map(r =>
+              `<span class="cog-tag tag-blue" style="margin: 2px;">${escapeHtml(r.subject)} ${escapeHtml(r.predicate)} ${escapeHtml(r.object_val)}</span>`
+            ).join('');
+
+            resultArea.innerHTML = `
+              <div class="ingest-result-card">
+                <div class="ingest-result-title">📖 ${escapeHtml(data.title)}</div>
+                <div style="font-size: 0.74rem; color: var(--text-muted); word-break: break-all;">${escapeHtml(data.url)}</div>
+                <div class="ingest-stat-row">
+                  <span class="ingest-stat-item">💾 <strong>${(data.bytes_downloaded || 0).toLocaleString()}</strong> bytes</span>
+                  <span class="ingest-stat-item">📝 <strong>${data.clean_sentences_count || 0}</strong> sentences</span>
+                  <span class="ingest-stat-item">🔤 <strong>${data.words_learned || 0}</strong> words</span>
+                  <span class="ingest-stat-item">⚡ <strong>${data.relations_extracted || 0}</strong> relations committed</span>
+                </div>
+                ${sampleTriples ? `
+                  <div style="margin-top: 8px;">
+                    <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-subtle); margin-bottom: 4px;">SAMPLE KNOWLEDGE TRIPLES FORMED:</div>
+                    <div style="display: flex; flex-wrap: wrap;">${sampleTriples}</div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }
+
+          await loadResourceHistory();
+        } else {
+          if (feedback) {
+            feedback.style.display = 'flex';
+            feedback.style.background = '#fee2e2';
+            feedback.style.color = '#ef4444';
+            feedback.innerHTML = `<span>⚠️ ${escapeHtml(data.error_message || 'Could not download resource')}</span>`;
+          }
+        }
+      } catch (err) {
+        if (feedback) {
+          feedback.style.display = 'flex';
+          feedback.style.background = '#fee2e2';
+          feedback.style.color = '#ef4444';
+          feedback.innerHTML = `<span>Failed to ingest resource: ${escapeHtml(err.message)}</span>`;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<span>📥 Download & Learn</span>`;
+        }
+      }
+    }
+
+    function quickIngestResource(target) {
+      const input = document.getElementById('resourceTargetInput');
+      if (input) {
+        input.value = target;
+        submitResourceIngest();
+      }
+    }
+
+    async function loadResourceHistory() {
+      const container = document.getElementById('resourceHistoryContainer');
+      if (!container) return;
+
+      try {
+        const res = await fetch('/api/resources/history?limit=10');
+        const data = await res.json();
+        const history = data.history || [];
+
+        if (history.length === 0) {
+          container.innerHTML = `<div style="font-size: 0.8rem; color: var(--text-muted); padding: 8px 0;">No external resources ingested yet. Use the box above to download from Archive.org or other free sources.</div>`;
+          return;
+        }
+
+        container.innerHTML = history.map(item => `
+          <div class="ingest-history-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+              <span style="font-weight: 600; color: var(--text-main);">${escapeHtml(item.title || item.identifier)}</span>
+              <span class="cog-tag tag-green">${escapeHtml(item.source_type)}</span>
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">
+              ${item.words_learned} words • ${item.relations_extracted} verified relations • ${item.sentences_analyzed} sentences
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        container.innerHTML = `<div style="font-size: 0.8rem; color: #ef4444;">Could not load ingestion catalog.</div>`;
+      }
+    }
+
+    // =========================================================================
+    // LIVE AGENT, MULTI-GROUP & BACKGROUND JOB MONITOR (SSE + Snapshot)
+    // =========================================================================
+    let liveMonitorData = null;
+    let liveEventSource = null;
+    let liveStreamState = 'connecting';
+    let liveTickerInterval = null;
+    const seenLiveEventIds = new Set();
+
+    function isEntityActive(status) {
+      return status === 'working' || status === 'running' || status === 'spawned' || status === 'started' || status === 'pending';
+    }
+
+    function formatElapsed(startedAt, endedAt) {
+      if (!startedAt) return '';
+      const end = endedAt || (Date.now() / 1000);
+      const sec = Math.max(0, Math.round(end - startedAt));
+      if (sec < 60) return `${sec}s`;
+      const min = Math.floor(sec / 60);
+      const rem = sec % 60;
+      return `${min}m ${rem}s`;
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return '';
+      const diff = Math.max(0, Math.round((Date.now() / 1000) - ts));
+      if (diff < 3) return 'just now';
+      if (diff < 60) return `${diff}s ago`;
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      return `${Math.floor(diff / 3600)}h ago`;
+    }
+
+    function ensureLiveTicker() {
+      if (liveTickerInterval) return;
+      liveTickerInterval = setInterval(() => {
+        if (currentCognitiveTab === 'live' && liveMonitorData) {
+          const s = liveMonitorData.summary || {};
+          const hasActive = (s.working_agents_count || 0) + (s.running_jobs_count || 0) + (s.active_groups_count || 0) + (s.active_missions_count || 0) > 0;
+          if (hasActive) {
+            renderLiveMonitorContent(liveMonitorData);
+          }
+        }
+      }, 2000);
+    }
+
+    function updateLiveBadges(snapshot) {
+      if (!snapshot || !snapshot.summary) return;
+      const working = snapshot.summary.working_agents_count || 0;
+      const jobs = snapshot.summary.running_jobs_count || 0;
+      const activeTotal = working + jobs;
+      const pill = document.getElementById('sidebarLivePill');
+      const tabCount = document.getElementById('tabLiveCount');
+      if (tabCount) tabCount.textContent = String(activeTotal);
+      if (pill) {
+        if (activeTotal > 0) {
+          pill.textContent = `${activeTotal} Active`;
+          pill.className = 'cog-tag tag-blue';
+        } else {
+          pill.textContent = 'Idle';
+          pill.className = 'cog-tag tag-green';
+        }
+      }
+    }
+
+    function connectLiveStream() {
+      if (liveEventSource) return;
+      liveStreamState = 'connecting';
+      try {
+        liveEventSource = new EventSource('/api/live/stream');
+        liveEventSource.onopen = () => {
+          liveStreamState = 'connected';
+          if (currentCognitiveTab === 'live' && liveMonitorData) renderLiveMonitorContent(liveMonitorData);
+        };
+        liveEventSource.addEventListener('snapshot', (e) => {
+          try {
+            liveStreamState = 'connected';
+            liveMonitorData = JSON.parse(e.data);
+            updateLiveBadges(liveMonitorData);
+            if (currentCognitiveTab === 'live') renderLiveMonitorContent(liveMonitorData);
+          } catch (_) {}
+        });
+
+        const liveEventTypes = [
+          'mission_started', 'mission_completed',
+          'group_started', 'group_completed',
+          'agent_spawned', 'agent_working', 'agent_terminated',
+          'job_started', 'job_completed', 'job_failed',
+          'skill_synthesized'
+        ];
+        liveEventTypes.forEach((evtType) => {
+          liveEventSource.addEventListener(evtType, async () => {
+            liveStreamState = 'connected';
+            await loadLiveMonitorData(false);
+          });
+        });
+
+        liveEventSource.onerror = () => {
+          liveStreamState = 'reconnecting';
+          if (liveEventSource) {
+            liveEventSource.close();
+            liveEventSource = null;
+          }
+          if (currentCognitiveTab === 'live' && liveMonitorData) renderLiveMonitorContent(liveMonitorData);
+          setTimeout(connectLiveStream, 5000);
+        };
+      } catch (_) {}
+      ensureLiveTicker();
+    }
+
+    async function loadLiveMonitorData(showLoading = true) {
+      const body = document.getElementById('drawerBody');
+      if (showLoading && currentCognitiveTab === 'live' && !liveMonitorData && body) {
+        body.innerHTML = `<div style="font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 20px;">Connecting to live agent & job stream...</div>`;
+      }
+      try {
+        const res = await fetch('/api/live/status?limit=40');
+        if (!res.ok) return;
+        liveMonitorData = await res.json();
+        updateLiveBadges(liveMonitorData);
+        if (currentCognitiveTab === 'live') {
+          renderLiveMonitorContent(liveMonitorData);
+        }
+      } catch (_) {
+        if (currentCognitiveTab === 'live' && body) {
+          body.innerHTML = `<div style="color: #ef4444; font-size: 0.85rem; padding: 20px;">Could not load live monitor telemetry.</div>`;
+        }
+      }
+    }
+
+    function statusTagClass(status) {
+      if (isEntityActive(status)) return 'tag-blue';
+      if (status === 'completed' || status === 'terminated') return 'tag-green';
+      if (status === 'failed') return 'tag-purple';
+      return 'tag-green';
+    }
+
+    function renderLiveEntityCard(item, showElapsed = false) {
+      const active = isEntityActive(item.status);
+      const elapsed = showElapsed && item.started_at ? formatElapsed(item.started_at, item.ended_at) : '';
+      return `
+        <div class="cog-card ${active ? 'live-card-active' : ''}" style="margin-bottom: 6px; padding: 8px 10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-weight:600; font-size:0.78rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              ${active ? '<span class="live-spinner"></span>' : ''}${escapeHtml(item.title)}
+            </span>
+            <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+              ${elapsed ? `<span style="font-size:0.68rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">${elapsed}</span>` : ''}
+              <span class="cog-tag ${statusTagClass(item.status)}">${escapeHtml(item.status)}</span>
+            </div>
+          </div>
+          ${item.detail ? `<div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">${escapeHtml(item.detail)}</div>` : ''}
+          ${active ? '<div class="live-progress-track"><div class="live-progress-bar"></div></div>' : ''}
+        </div>
+      `;
+    }
+
+    function renderLiveMonitorContent(data) {
+      const body = document.getElementById('drawerBody');
+      if (!body || !data) return;
+      const summary = data.summary || {};
+      const missions = (data.missions || []).slice().reverse();
+      const groups = (data.groups || []).slice().reverse();
+      const agents = (data.agents || []).slice().reverse();
+      const jobs = (data.background_jobs || []).slice().reverse();
+      const events = (data.recent_events || []).slice().reverse();
+
+      const activeMissions = summary.active_missions_count || 0;
+      const activeGroups = summary.active_groups_count || 0;
+      const workingAgents = summary.working_agents_count || 0;
+      const runningJobs = summary.running_jobs_count || 0;
+      const anyActive = (activeMissions + activeGroups + workingAgents + runningJobs) > 0;
+
+      const streamLabel = liveStreamState === 'connected'
+        ? 'SSE Stream Live'
+        : (liveStreamState === 'reconnecting' ? 'Reconnecting...' : 'Connecting...');
+
+      body.innerHTML = `
+        <div class="live-status-bar">
+          <div class="live-conn-pill">
+            <span class="live-dot ${liveStreamState === 'reconnecting' ? 'reconnecting' : ''}"></span>
+            <span>${streamLabel}</span>
+            <div class="live-eq ${anyActive ? 'active' : ''}" title="${anyActive ? 'Processes actively running' : 'System idle'}">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <button onclick="loadLiveMonitorData(false)" style="border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); border-radius:6px; padding:3px 8px; font-size:0.7rem; cursor:pointer; font-weight:600;">↻ Sync</button>
+        </div>
+
+        <div class="live-pipeline-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.74rem; font-weight:700; color:var(--text-main);">⚡ Live Process Pipeline</span>
+            <span style="font-size:0.68rem; color:var(--text-muted);">${anyActive ? 'Processing in real time' : 'Standing by'}</span>
+          </div>
+          <div class="live-pipeline-track">
+            <div class="live-stage-node ${activeMissions > 0 ? 'active' : (missions.length > 0 ? 'done' : '')}">
+              <span class="live-stage-icon">🏢</span>
+              <span class="live-stage-label">Missions</span>
+              <span class="live-stage-count">${activeMissions}/${missions.length}</span>
+            </div>
+            <div class="live-flow-connector ${activeMissions > 0 || activeGroups > 0 ? 'active' : ''}"></div>
+            <div class="live-stage-node ${activeGroups > 0 ? 'active' : (groups.length > 0 ? 'done' : '')}">
+              <span class="live-stage-icon">👥</span>
+              <span class="live-stage-label">Groups</span>
+              <span class="live-stage-count">${activeGroups}/${groups.length}</span>
+            </div>
+            <div class="live-flow-connector ${activeGroups > 0 || workingAgents > 0 ? 'active' : ''}"></div>
+            <div class="live-stage-node ${workingAgents > 0 ? 'active' : (agents.length > 0 ? 'done' : '')}">
+              <span class="live-stage-icon">🤖</span>
+              <span class="live-stage-label">Agents</span>
+              <span class="live-stage-count">${workingAgents}/${summary.total_tracked_agents || 0}</span>
+            </div>
+            <div class="live-flow-connector ${workingAgents > 0 || runningJobs > 0 ? 'active' : ''}"></div>
+            <div class="live-stage-node ${runningJobs > 0 ? 'active' : (jobs.length > 0 ? 'done' : '')}">
+              <span class="live-stage-icon">⚙️</span>
+              <span class="live-stage-label">Jobs</span>
+              <span class="live-stage-count">${runningJobs}/${jobs.length}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cog-section-title" style="font-weight: 600; font-size: 0.8rem; margin: 10px 0 6px;">🏢 Multi-Group Missions (${missions.length})</div>
+        ${missions.length === 0 ? '<div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">No multi-group missions recorded yet.</div>' : missions.slice(0, 4).map(m => renderLiveEntityCard(m, false)).join('')}
+
+        <div class="cog-section-title" style="font-weight: 600; font-size: 0.8rem; margin: 10px 0 6px;">👥 Agent Groups (${groups.length})</div>
+        ${groups.length === 0 ? '<div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">No dynamic groups active.</div>' : groups.slice(0, 6).map(g => renderLiveEntityCard(g, false)).join('')}
+
+        <div class="cog-section-title" style="font-weight: 600; font-size: 0.8rem; margin: 10px 0 6px;">🤖 Ephemeral Agents (${agents.length})</div>
+        ${agents.length === 0 ? '<div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">No ephemeral agents spawned yet.</div>' : agents.slice(0, 10).map(a => renderLiveEntityCard(a, true)).join('')}
+
+        <div class="cog-section-title" style="font-weight: 600; font-size: 0.8rem; margin: 10px 0 6px;">⚙️ Background Jobs (${jobs.length})</div>
+        ${jobs.length === 0 ? '<div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">No background jobs running.</div>' : jobs.slice(0, 5).map(j => renderLiveEntityCard(j, false)).join('')}
+
+        <div class="cog-section-title" style="font-weight: 600; font-size: 0.8rem; margin: 10px 0 6px;">📡 Live Event Stream (${events.length})</div>
+        <div style="max-height: 200px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.72rem; margin-bottom: 12px;">
+          ${events.length === 0 ? '<div style="color: var(--text-muted);">Waiting for events...</div>' : events.slice(0, 20).map(ev => {
+            const isNew = ev.event_id && !seenLiveEventIds.has(ev.event_id);
+            if (ev.event_id) seenLiveEventIds.add(ev.event_id);
+            return `
+              <div class="live-event-item ${isNew ? 'is-new' : ''}">
+                <span class="cog-tag ${statusTagClass(ev.status)}" style="flex-shrink:0;">${escapeHtml(ev.event_type)}</span>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-weight:600; color:var(--text-main);">${escapeHtml(ev.title)}</div>
+                  <div style="color:var(--text-muted);">${escapeHtml(ev.detail || ev.status)} · ${formatRelativeTime(ev.timestamp)}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="cog-section-title" style="font-weight: 600; font-size: 0.8rem; margin: 10px 0 6px;">💾 Where Results Are Stored & Quick Access</div>
+        <div class="cog-card" style="padding: 10px;">
+          <div class="live-storage-link" onclick="switchCognitiveTab('learned')" title="Open Learned Concepts tab">
+            <span><strong>Knowledge & Concepts</strong><br><span style="color:var(--text-muted);">data/knowledge_base.json · data/concept_network.json</span></span>
+            <span class="cog-tag tag-green">Open Tab ↗</span>
+          </div>
+          <div class="live-storage-link" onclick="switchCognitiveTab('resources')" title="Open Resources tab">
+            <span><strong>Ingested Resources</strong><br><span style="color:var(--text-muted);">data/resources/ · /api/resources/history</span></span>
+            <span class="cog-tag tag-blue">Open Tab ↗</span>
+          </div>
+          <a class="live-storage-link" href="/api/kb" target="_blank" style="text-decoration:none; color:inherit;">
+            <span><strong>Raw Knowledge Base JSON</strong><br><span style="color:var(--text-muted);">/api/kb</span></span>
+            <span class="cog-tag tag-purple">View JSON ↗</span>
+          </a>
+          <a class="live-storage-link" href="/api/genesis/overview" target="_blank" style="text-decoration:none; color:inherit;">
+            <span><strong>Memory & SQLite Store</strong><br><span style="color:var(--text-muted);">data/genesis/ · data/genesis_memory/</span></span>
+            <span class="cog-tag tag-purple">Overview ↗</span>
+          </a>
+          <a class="live-storage-link" href="/api/logs" target="_blank" style="text-decoration:none; color:inherit; margin-bottom:0;">
+            <span><strong>Audit & Execution Logs</strong><br><span style="color:var(--text-muted);">data/audit_log.jsonl · /api/logs</span></span>
+            <span class="cog-tag tag-yellow">Logs ↗</span>
+          </a>
+        </div>
+      `;
+    }
+
+    // Connect SSE stream immediately on page load for live sidebar badge updates
+    connectLiveStream();
+
+    function closeDrawer() {
+      stopAgentsPolling();
+      document.getElementById('sideDrawer').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

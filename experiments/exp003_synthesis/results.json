@@ -1,0 +1,35 @@
+{
+  "avg_statistical_ood_accuracy": 0.0,
+  "avg_synthesized_ood_accuracy": 1.0,
+  "falsification_gate_passed": true,
+  "task_results": [
+    {
+      "task": "task_reverse_shift",
+      "statistical_ood_accuracy": 0.0,
+      "synthesized_ood_accuracy": 1.0,
+      "synthesized_program": [
+        "reverse",
+        "shift_1"
+      ],
+      "evaluations_used": 3
+    },
+    {
+      "task": "task_swap_pairs",
+      "statistical_ood_accuracy": 0.0,
+      "synthesized_ood_accuracy": 1.0,
+      "synthesized_program": [
+        "swap_pairs"
+      ],
+      "evaluations_used": 1
+    },
+    {
+      "task": "task_shift_2",
+      "statistical_ood_accuracy": 0.0,
+      "synthesized_ood_accuracy": 1.0,
+      "synthesized_program": [
+        "shift_2"
+      ],
+      "evaluations_used": 1
+    }
+  ]
+}

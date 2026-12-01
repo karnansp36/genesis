@@ -1,0 +1,392 @@
+{
+  "total_runs": 24,
+  "active_mean_accuracy": 1.0,
+  "passive_mean_accuracy": 0.9708333333333333,
+  "active_avg_experiments": 0.25,
+  "passive_avg_experiments": 2.25,
+  "runs": [
+    {
+      "task_id": "task_reverse_42",
+      "primitives": [
+        "reverse"
+      ],
+      "seed": 42,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse"
+      ],
+      "integrity_hash": "0d659d7c82cff248cc30b975873fd8aefef8dccd8633e3c83fd7eef7a4b09e2b"
+    },
+    {
+      "task_id": "task_reverse_42",
+      "primitives": [
+        "reverse"
+      ],
+      "seed": 42,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse"
+      ],
+      "integrity_hash": "0d659d7c82cff248cc30b975873fd8aefef8dccd8633e3c83fd7eef7a4b09e2b"
+    },
+    {
+      "task_id": "task_reverse_100",
+      "primitives": [
+        "reverse"
+      ],
+      "seed": 100,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse"
+      ],
+      "integrity_hash": "435399632b941c26963e80e04b3b53a9aeb23d4a1d630f7f228f2b8035363525"
+    },
+    {
+      "task_id": "task_reverse_100",
+      "primitives": [
+        "reverse"
+      ],
+      "seed": 100,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse"
+      ],
+      "integrity_hash": "435399632b941c26963e80e04b3b53a9aeb23d4a1d630f7f228f2b8035363525"
+    },
+    {
+      "task_id": "task_reverse_2024",
+      "primitives": [
+        "reverse"
+      ],
+      "seed": 2024,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse"
+      ],
+      "integrity_hash": "1fd5ce6b6ae6c9b29bba2b529153664247ab3f0a51033d7d5aac1bfe027047f5"
+    },
+    {
+      "task_id": "task_reverse_2024",
+      "primitives": [
+        "reverse"
+      ],
+      "seed": 2024,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse"
+      ],
+      "integrity_hash": "1fd5ce6b6ae6c9b29bba2b529153664247ab3f0a51033d7d5aac1bfe027047f5"
+    },
+    {
+      "task_id": "task_shift_1_42",
+      "primitives": [
+        "shift_1"
+      ],
+      "seed": 42,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "shift_1"
+      ],
+      "integrity_hash": "d64a547d2ccff169889016cec0acb3d948f1c65bc19752e515044000bed6f58c"
+    },
+    {
+      "task_id": "task_shift_1_42",
+      "primitives": [
+        "shift_1"
+      ],
+      "seed": 42,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "shift_1"
+      ],
+      "integrity_hash": "d64a547d2ccff169889016cec0acb3d948f1c65bc19752e515044000bed6f58c"
+    },
+    {
+      "task_id": "task_shift_1_100",
+      "primitives": [
+        "shift_1"
+      ],
+      "seed": 100,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "shift_1"
+      ],
+      "integrity_hash": "a2fc4f60325b73f6bcdb30290c5ce182c46a9f40dd50babe0eea54d34cc92e6a"
+    },
+    {
+      "task_id": "task_shift_1_100",
+      "primitives": [
+        "shift_1"
+      ],
+      "seed": 100,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "shift_1"
+      ],
+      "integrity_hash": "a2fc4f60325b73f6bcdb30290c5ce182c46a9f40dd50babe0eea54d34cc92e6a"
+    },
+    {
+      "task_id": "task_shift_1_2024",
+      "primitives": [
+        "shift_1"
+      ],
+      "seed": 2024,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "shift_1"
+      ],
+      "integrity_hash": "7d8c1d430433dcd27d249735ccb77c8794d6129e7a7cc0891c1ed08aee7e5f6b"
+    },
+    {
+      "task_id": "task_shift_1_2024",
+      "primitives": [
+        "shift_1"
+      ],
+      "seed": 2024,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "shift_1"
+      ],
+      "integrity_hash": "7d8c1d430433dcd27d249735ccb77c8794d6129e7a7cc0891c1ed08aee7e5f6b"
+    },
+    {
+      "task_id": "task_reverse_shift_1_42",
+      "primitives": [
+        "reverse",
+        "shift_1"
+      ],
+      "seed": 42,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse",
+        "shift_1"
+      ],
+      "integrity_hash": "214a2654a2c6a30b75952bc02eaceb8a1ace247c73c6bf622f716a176d149c39"
+    },
+    {
+      "task_id": "task_reverse_shift_1_42",
+      "primitives": [
+        "reverse",
+        "shift_1"
+      ],
+      "seed": 42,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse",
+        "shift_1"
+      ],
+      "integrity_hash": "214a2654a2c6a30b75952bc02eaceb8a1ace247c73c6bf622f716a176d149c39"
+    },
+    {
+      "task_id": "task_reverse_shift_1_100",
+      "primitives": [
+        "reverse",
+        "shift_1"
+      ],
+      "seed": 100,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse",
+        "shift_1"
+      ],
+      "integrity_hash": "010d61a8db36c3f31f822b0bcf4025b14e50dd52fb4e6d4c6b03f437008a9ff5"
+    },
+    {
+      "task_id": "task_reverse_shift_1_100",
+      "primitives": [
+        "reverse",
+        "shift_1"
+      ],
+      "seed": 100,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse",
+        "shift_1"
+      ],
+      "integrity_hash": "010d61a8db36c3f31f822b0bcf4025b14e50dd52fb4e6d4c6b03f437008a9ff5"
+    },
+    {
+      "task_id": "task_reverse_shift_1_2024",
+      "primitives": [
+        "reverse",
+        "shift_1"
+      ],
+      "seed": 2024,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 1,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse",
+        "shift_1"
+      ],
+      "integrity_hash": "ef210864ad857c76a39567a3affffe5b49f99136699d37140205f2b99712d68e"
+    },
+    {
+      "task_id": "task_reverse_shift_1_2024",
+      "primitives": [
+        "reverse",
+        "shift_1"
+      ],
+      "seed": 2024,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 1,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "reverse",
+        "shift_1"
+      ],
+      "integrity_hash": "ef210864ad857c76a39567a3affffe5b49f99136699d37140205f2b99712d68e"
+    },
+    {
+      "task_id": "task_swap_pairs_reverse_42",
+      "primitives": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "seed": 42,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "integrity_hash": "d7d0e71f25b47a3a209fc925e0463d407449b64e2f8ed0ac949d515034266248"
+    },
+    {
+      "task_id": "task_swap_pairs_reverse_42",
+      "primitives": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "seed": 42,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 0,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "integrity_hash": "d7d0e71f25b47a3a209fc925e0463d407449b64e2f8ed0ac949d515034266248"
+    },
+    {
+      "task_id": "task_swap_pairs_reverse_100",
+      "primitives": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "seed": 100,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 1,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "integrity_hash": "9df4fc2d2378ebacd307985a5798563eba8e7baaaf3485274a8379271f561d7d"
+    },
+    {
+      "task_id": "task_swap_pairs_reverse_100",
+      "primitives": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "seed": 100,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 25,
+      "held_out_accuracy": 0.65,
+      "discovered_program": [
+        "shift_2"
+      ],
+      "integrity_hash": "9df4fc2d2378ebacd307985a5798563eba8e7baaaf3485274a8379271f561d7d"
+    },
+    {
+      "task_id": "task_swap_pairs_reverse_2024",
+      "primitives": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "seed": 2024,
+      "active_selection": true,
+      "solved": true,
+      "experiments_used": 1,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "integrity_hash": "7bcbc41dd2369dc2e2736c5803e1f1279aa26b51d8429d14bdb1109e011d0e6b"
+    },
+    {
+      "task_id": "task_swap_pairs_reverse_2024",
+      "primitives": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "seed": 2024,
+      "active_selection": false,
+      "solved": true,
+      "experiments_used": 1,
+      "held_out_accuracy": 1.0,
+      "discovered_program": [
+        "swap_pairs",
+        "reverse"
+      ],
+      "integrity_hash": "7bcbc41dd2369dc2e2736c5803e1f1279aa26b51d8429d14bdb1109e011d0e6b"
+    }
+  ]
+}

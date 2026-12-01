@@ -1,0 +1,25 @@
+{
+  "experiment": "EXP_003_AUTONOMOUS_RESEARCH",
+  "passed": true,
+  "research_objective": "Quantum Computing Architectures",
+  "sources_ingested": 3,
+  "propositions_extracted": 6,
+  "valid_finding_accepted": true,
+  "valid_finding_confidence": 0.92,
+  "conflict_rejected": true,
+  "committed_records": [
+    "rec_quantum_superposition"
+  ],
+  "epistemic_summary": {
+    "total_assertions": 1,
+    "tier_breakdown": {
+      "observation": 0,
+      "hypothesis": 0,
+      "belief": 0,
+      "validated": 1
+    },
+    "average_confidence": 0.99,
+    "validated_knowledge_count": 1
+  },
+  "execution_time_sec": 0.008
+}
